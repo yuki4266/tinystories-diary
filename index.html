@@ -8,10 +8,10 @@
 <meta name="description" content="Scan, roll a die, and watch a tiny language model write a story one token at a time. ECE 661 Group 7, Duke.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=10">
-<link rel="stylesheet" href="assets/themes.css?v=10">
-<link rel="stylesheet" href="assets/explain.css?v=10">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="assets/app.css?v=11">
+<link rel="stylesheet" href="assets/themes.css?v=11">
+<link rel="stylesheet" href="assets/explain.css?v=11">
 </head>
 <body class="is-loading">
 
@@ -88,8 +88,8 @@
   <section class="reroll" id="reroll">
     <p class="kicker">Another one?</p>
     <h2>Roll for a new story</h2>
-    <button class="die big" id="dieBig" type="button" aria-label="Roll the die for another story">
-      <span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span>
+    <button class="die big" id="dieBig" type="button" aria-label="Roll the dice for another story">
+      <span class="pair"><span class="tilt"><span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span></span><span class="tilt"><span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span></span></span>
     </button>
     <figure class="credit" id="credit"></figure>
   </section>
@@ -100,16 +100,22 @@
   <div id="explainRoot"></div>
 </main>
 
-<button class="die fab" id="dieFab" type="button" aria-label="Roll the die for another story">
-  <span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span>
+<button class="die fab" id="dieFab" type="button" aria-label="Roll the dice for another story">
+  <span class="tilt"><span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span></span>
 </button>
 
-<div class="wipe" id="wipe" aria-hidden="true"><span id="wipeDie">⚀</span></div>
+<!-- casino table that covers the page while the dice are thrown -->
+<div class="table" id="table" aria-hidden="true">
+  <svg class="rosette" id="rosette" viewBox="-200 -200 400 400"></svg>
+  <div class="tbl-result" id="tblResult"><span class="tbl-no" id="tblNo"></span><span class="tbl-tag" id="tblTag"></span></div>
+  <div class="cd" id="cd1"><i class="cd-shadow"></i><span class="cd-lift"><span class="tilt"><span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span></span></span></div>
+  <div class="cd" id="cd2"><i class="cd-shadow"></i><span class="cd-lift"><span class="tilt"><span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span></span></span></div>
+</div>
 
-<script src="assets/vendor/gsap.min.js?v=10"></script>
-<script src="assets/vendor/ScrollTrigger.min.js?v=10"></script>
-<script src="assets/vendor/lenis.min.js?v=10"></script>
-<script src="assets/app.js?v=10"></script>
-<script src="assets/explain.js?v=10"></script>
+<script src="assets/vendor/gsap.min.js?v=11"></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=11"></script>
+<script src="assets/vendor/lenis.min.js?v=11"></script>
+<script src="assets/app.js?v=11"></script>
+<script src="assets/explain.js?v=11"></script>
 </body>
 </html>

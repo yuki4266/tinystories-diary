@@ -419,7 +419,7 @@
   addEventListener('resize', () => { if (flow.clientWidth !== D.width) layout(true); });
 
   /* ---------- render ---------- */
-  async function show(id, { instant = false } = {}) {
+  async function show(id, { instant = false, intro = true } = {}) {
     const s = stories.find((x) => x.id === id) || stories[0];
     cur = s;
     markSeen(s.id);
@@ -456,7 +456,8 @@
     else window.scrollTo(0, 0);
     setupScroll();
     document.body.classList.remove('is-loading');
-    introAnim();
+    if (intro) introAnim();
+    setTimeout(prefetchNext, 1200);
     requestAnimationFrame(() => io.unobserve(page) || io.observe(page));
   }
 
@@ -565,7 +566,7 @@
       }),
     }));
     storyTriggers.push(gsap.from('#aiSummary .chip', { y: 30, opacity: 0, stagger: 0.12, duration: 0.6, scrollTrigger: { trigger: '#aiSummary', start: 'top 88%' } }).scrollTrigger);
-    storyTriggers.push(gsap.fromTo('#dieBig .cube', { rotateX: -24, rotateY: 36 }, { rotateX: 336, rotateY: 396, ease: 'none', scrollTrigger: { trigger: '#reroll', start: 'top bottom', end: 'bottom bottom', scrub: 1 } }).scrollTrigger);
+    storyTriggers.push(gsap.fromTo('#dieBig .cube', { rotationX: -26, rotationY: 38 }, { rotationX: 334, rotationY: 398, ease: 'none', scrollTrigger: { trigger: '#reroll', start: 'top bottom', end: 'bottom bottom', scrub: 1 } }).scrollTrigger);
     ScrollTrigger.refresh();
   }
 
@@ -577,20 +578,101 @@
   }
 
   /* ---------- dice ---------- */
-  const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+  /* load the next story's font and pictures ahead of time, so the swap under the table is quick */
+  function peekNext() {
+    let bag = JSON.parse(sessionStorage.getItem('td-bag2') || '[]').filter((id) => stories.some((s) => s.id === id));
+    if (!bag.length) { bag = freshBag(); sessionStorage.setItem('td-bag2', JSON.stringify(bag)); }
+    return bag[0] === (cur && cur.id) && bag.length > 1 ? bag[1] : bag[0];
+  }
+  const warmed = new Set();
+  function prefetchNext() {
+    const s = stories.find((x) => x.id === peekNext());
+    if (!s || warmed.has(s.id)) return;
+    warmed.add(s.id);
+    loadFont(s.theme);
+    [s.art.src, `img/obj/${s.id}.webp`].forEach((src) => { const im = new Image(); im.src = src; if (im.decode) im.decode().catch(() => {}); });
+  }
+
+  /* engraved roulette rosette drawn on the felt */
+  (function rosette() {
+    const svg = $('#rosette');
+    if (!svg) return;
+    let h = '<g fill="none" stroke="#d6b168" stroke-width="1">';
+    [190, 178, 120, 112, 52].forEach((r, i) => { h += `<circle r="${r}" stroke-width="${i === 0 ? 2 : 0.8}"/>`; });
+    for (let i = 0; i < 37; i++) {
+      const a = (i / 37) * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a);
+      h += `<line x1="${(120 * c).toFixed(1)}" y1="${(120 * sn).toFixed(1)}" x2="${(178 * c).toFixed(1)}" y2="${(178 * sn).toFixed(1)}"/>`;
+      const b = a + Math.PI / 37;
+      h += `<circle cx="${(184 * Math.cos(b)).toFixed(1)}" cy="${(184 * Math.sin(b)).toFixed(1)}" r="1.6" fill="#d6b168" stroke="none"/>`;
+    }
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      h += `<path d="M0 0 L${(16 * Math.cos(a + 0.5)).toFixed(1)} ${(16 * Math.sin(a + 0.5)).toFixed(1)} L${(108 * Math.cos(a)).toFixed(1)} ${(108 * Math.sin(a)).toFixed(1)} L${(16 * Math.cos(a - 0.5)).toFixed(1)} ${(16 * Math.sin(a - 0.5)).toFixed(1)}Z"/>`;
+    }
+    svg.innerHTML = h + '</g>';
+  })();
+
+  /* rotation that brings each face to the front (see the .f1-.f6 transforms in app.css) */
+  gsap.set('#table', { yPercent: 100 });
+  const FACE_ROT = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+  let rolling = false;
   async function roll(fromEl) {
+    if (rolling) return;
+    rolling = true;
     if (window.TD.view !== 'story') setView('story', { silent: true });
     pause();
+    if (lenis) lenis.stop();
+    const fab = $('#dieFab'); fab.classList.add('busy');
     const r = fromEl.getBoundingClientRect();
-    const wipe = $('#wipe');
-    const cube = fromEl.querySelector('.cube');
-    gsap.to(cube, { rotateX: '+=720', rotateY: '+=540', duration: 0.9, ease: 'power3.out' });
-    $('#wipeDie').textContent = FACES[Math.floor(Math.random() * 6)];
-    await gsap.to(wipe, { clipPath: `circle(150% at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`, duration: 0.6, ease: 'power3.in' });
-    gsap.fromTo('#wipeDie', { scale: 0.3, rotate: -180, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.4, ease: 'back.out(2)' });
-    await show(nextId(cur && cur.id), { instant: true });
-    await gsap.to(wipe, { clipPath: 'circle(0% at 50% 50%)', duration: 0.6, ease: 'power3.inOut', delay: 0.15 });
-    gsap.set('#wipeDie', { opacity: 0 });
+    const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+    const table = $('#table'), W = innerWidth, H = innerHeight;
+    const nid = nextId(cur && cur.id), next = stories.find((x) => x.id === nid) || stories[0];
+    prefetchNext();
+
+    gsap.to(fromEl.querySelectorAll('.cube'), { rotationX: '+=360', rotationY: '+=270', duration: 0.6, ease: 'power2.out' });
+    gsap.set('#tblResult', { opacity: 0 });
+    gsap.set('.cd', { opacity: 0 });
+    gsap.set(table, { visibility: 'visible', yPercent: 100 });
+    await gsap.to(table, { yPercent: 0, duration: reduce ? 0.2 : 0.55, ease: 'power3.inOut' });
+
+    /* swap the story while the felt covers the page */
+    await show(next.id, { instant: true, intro: false });
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    $('#tblNo').innerHTML = `<small>No.</small>${stories.indexOf(next) + 1}`;
+    $('#tblTag').textContent = next.tag === 'good' ? 'Top story' : 'Failure sample';
+
+    if (!reduce) {
+      const tl = gsap.timeline();
+      const lands = [[W * 0.36, H * 0.66], [W * 0.63, H * 0.7]];
+      ['#cd1', '#cd2'].forEach((sel, i) => {
+        const el = $(sel), lift = el.querySelector('.cd-lift'), cube = el.querySelector('.cube'), sh = el.querySelector('.cd-shadow');
+        const face = 1 + Math.floor(Math.random() * 6), [fx, fy] = FACE_ROT[face];
+        const d = i * 0.08, [lx, ly] = lands[i];
+        tl.set(el, { x: ox, y: oy, opacity: 1, scale: 0.55, rotation: 0 }, 0);
+        tl.to(el, { x: lx, y: ly, scale: 1, rotation: (i ? 1 : -1) * (8 + Math.random() * 14), duration: 1.05, ease: 'power2.out' }, d);
+        tl.fromTo(lift, { y: -40 }, { keyframes: [
+          { y: -H * 0.22, duration: 0.3, ease: 'power2.out' }, { y: 0, duration: 0.28, ease: 'power2.in' },
+          { y: -38, duration: 0.17, ease: 'power2.out' }, { y: 0, duration: 0.15, ease: 'power2.in' },
+          { y: -9, duration: 0.08, ease: 'power1.out' }, { y: 0, duration: 0.07, ease: 'power1.in' }] }, d);
+        tl.fromTo(sh, { opacity: 0.15, scale: 0.6 }, { keyframes: [{ opacity: 0.15, scale: 0.6, duration: 0.3 }, { opacity: 1, scale: 1, duration: 0.28 }, { opacity: 0.6, duration: 0.17 }, { opacity: 1, duration: 0.15 }] }, d);
+        tl.fromTo(cube, { rotationX: fx + 720 + Math.random() * 180, rotationY: fy - 540 - Math.random() * 180 }, { rotationX: fx, rotationY: fy, duration: 1.1, ease: 'power3.out' }, d);
+      });
+      tl.fromTo('#tblResult', { opacity: 0, y: 14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'power3.out' }, 0.95);
+      await tl;
+      await new Promise((res) => setTimeout(res, 320));
+    } else {
+      gsap.set('#tblResult', { opacity: 1 });
+      await new Promise((res) => setTimeout(res, 500));
+    }
+
+    /* lift the felt off the new story */
+    if (lenis) lenis.start();
+    setTimeout(introAnim, reduce ? 0 : 220);
+    await gsap.to(table, { yPercent: -100, duration: reduce ? 0.2 : 0.7, ease: 'power3.inOut' });
+    gsap.set(table, { visibility: 'hidden', yPercent: 100 });
+    fab.classList.remove('busy');
+    rolling = false;
   }
   $('#dieFab').addEventListener('click', (e) => roll(e.currentTarget));
   $('#dieBig').addEventListener('click', (e) => roll(e.currentTarget));
