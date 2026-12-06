@@ -180,3 +180,142 @@
   --display:"Caveat Brush",cursive;--body:"Patrick Hand",cursive;--ink-font:"Patrick Hand",cursive;--ink-size:20px;--rare:#f1a92b66;--title:#ffd76a;
   --hero-overlay:linear-gradient(180deg,rgba(58,89,163,0) 42%,rgba(58,89,163,.88) 72%,#3a59a3)}
 [data-theme="vangogh"] .hero-title{font-size:clamp(44px,13vw,72px);transform:rotate(-2deg)}
+
+/* =====================================================================
+   Top stories (16). One look per artwork.
+   ===================================================================== */
+
+/* ===== Ohara Koson: shin-hanga woodblock, hanging scroll ===== */
+[data-theme="koson"]{--bg:#e8e5da;--ink:#2e3a3f;--muted:#6c7774;--accent:#b23a2e;--accent2:#6f8a8c;--paper:#f6f3ea;--paper-ink:#2e3a3f;--line:rgba(46,58,63,.12);
+  --display:"Zen Old Mincho",serif;--display-weight:700;--body:"Zen Kaku Gothic New",sans-serif;--ink-font:"Zen Old Mincho",serif;--ink-size:18px;--lh:1.85;--rare:#b23a2e33;--radius:2px}
+[data-theme="koson"] .hero-art{width:min(70vw,330px);margin:26px auto 0;height:min(60svh,560px);padding:14px 14px 30px;background:#cfc7b4;box-shadow:inset 0 0 0 3px #f6f3ea,0 26px 40px -24px #2e3a3f}
+[data-theme="koson"] .hero-art::before{content:"";position:absolute;left:-14px;right:-14px;top:-10px;height:10px;background:#5b4636;border-radius:5px}
+[data-theme="koson"] .hero-art img{object-fit:cover}
+[data-theme="koson"] .hero-copy{text-align:center}
+[data-theme="koson"] .hero-cue{justify-content:center}
+[data-theme="koson"] .hero-art::after{content:"鴨";position:absolute;right:-12px;bottom:46px;width:38px;height:38px;display:grid;place-items:center;background:#b23a2e;color:#f6f3ea;font:700 20px/1 "Zen Old Mincho",serif;border-radius:3px;transform:rotate(3deg);box-shadow:0 4px 10px #0003}
+
+/* ===== Maria Sibylla Merian: natural-history plate ===== */
+[data-theme="merian"]{--bg:#f2ead6;--ink:#3a2f22;--muted:#7a6b55;--accent:#6b7f24;--accent2:#9a5b2a;--paper:#fbf6e8;--paper-ink:#3a2f22;--line:rgba(58,47,34,.12);
+  --display:"IM Fell Double Pica SC",serif;--body:"IM Fell Double Pica",serif;--ink-font:"IM Fell Double Pica",serif;--ink-size:19px;--prompt-style:italic;--rare:#6b7f2440;--radius:3px}
+[data-theme="merian"] .hero-art{margin:24px 22px 0;padding:12px;border:1px solid #3a2f22;outline:4px double #3a2f2299;outline-offset:5px;background:#fbf6e8}
+[data-theme="merian"] .hero-art img{object-fit:contain}
+[data-theme="merian"] .hero-deco::after{content:"Tab. XVIII";position:absolute;right:30px;top:34px;font:italic 15px/1 "IM Fell Double Pica",serif;color:#3a2f22;background:#fbf6e8;padding:2px 6px}
+[data-theme="merian"] .hero-title{font-size:clamp(30px,9vw,50px);letter-spacing:.02em}
+
+/* ===== John Tenniel: Victorian engraving ===== */
+[data-theme="tenniel"]{--bg:#fbfaf4;--ink:#141414;--muted:#5d5d5d;--accent:#2f6db5;--accent2:#e3b021;--paper:#fffefa;--paper-ink:#141414;--line:rgba(0,0,0,.1);
+  --display:"Rozha One",serif;--body:"Old Standard TT",serif;--ink-font:"Old Standard TT",serif;--ink-size:18px;--rare:#e3b02166;--radius:0px}
+[data-theme="tenniel"] .hero{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(0,0,0,.05) 6px 7px),repeating-linear-gradient(-45deg,transparent 0 9px,rgba(0,0,0,.035) 9px 10px)}
+[data-theme="tenniel"] .hero-art{width:min(66vw,320px);margin:28px auto 0;height:auto;border:3px solid #141414;box-shadow:8px 8px 0 #2f6db5;background:#fff}
+[data-theme="tenniel"] .hero-art img{height:auto}
+[data-theme="tenniel"] .hero-copy{text-align:center}
+[data-theme="tenniel"] .hero-cue{justify-content:center}
+[data-theme="tenniel"] .page{border:2px solid #141414;border-radius:0;box-shadow:6px 6px 0 #141414}
+
+/* ===== Kay Nielsen: art-deco fairy tale ===== */
+[data-theme="nielsen"]{--bg:#0f1b2c;--ink:#f3e6d3;--muted:#a9b2c2;--accent:#e9b7a0;--accent2:#c9a227;--paper:#f7eee0;--paper-ink:#1d2433;--line:rgba(29,36,51,.12);
+  --display:"Limelight",serif;--body:"Cormorant",serif;--ink-font:"Cormorant",serif;--ink-size:20px;--ink-weight:500;--rare:#e9b7a066;--title:#f4d9c6}
+[data-theme="nielsen"] .hero-art{width:min(72vw,340px);margin:30px auto 0;height:min(58svh,520px);border-radius:170px 170px 6px 6px;overflow:hidden;box-shadow:0 0 0 2px #0f1b2c,0 0 0 4px #c9a227,0 0 0 12px #0f1b2c,0 0 0 13px #c9a22788}
+[data-theme="nielsen"] .hero-copy{text-align:center}
+[data-theme="nielsen"] .hero-cue{justify-content:center}
+[data-theme="nielsen"] .hero-title{letter-spacing:.04em}
+[data-theme="nielsen"] .page{border-top:3px solid #c9a227;border-bottom:3px solid #c9a227}
+
+/* ===== Kate Greenaway: Victorian nursery, petals ===== */
+[data-theme="greenaway"]{--bg:#fdf6ec;--ink:#4b5a3c;--muted:#87907a;--accent:#d4677a;--accent2:#7fa05a;--paper:#fffbf4;--paper-ink:#4b5a3c;--line:rgba(75,90,60,.1);
+  --display:"Pinyon Script",cursive;--body:"Sorts Mill Goudy",serif;--ink-font:"Sorts Mill Goudy",serif;--ink-size:19px;--rare:#d4677a44;--radius:24px}
+[data-theme="greenaway"] .hero-art{width:min(80vw,380px);margin:24px auto 0;height:min(56svh,520px);border-radius:20px;overflow:hidden;box-shadow:0 0 0 8px #fffbf4,0 0 0 10px #d4677a66}
+[data-theme="greenaway"] .hero-copy{text-align:center}
+[data-theme="greenaway"] .hero-cue{justify-content:center}
+[data-theme="greenaway"] .hero-title{font-size:clamp(44px,13vw,72px);line-height:1.05}
+[data-theme="greenaway"] .petal{position:absolute;width:12px;height:8px;border-radius:12px 0;background:#e994a3;opacity:.8;transform:scale(var(--s));animation:petal 7s linear infinite}
+@keyframes petal{0%{translate:0 -40px;rotate:0deg}100%{translate:40px 80svh;rotate:300deg}}
+
+/* ===== Edmund Dulac: jewel-toned twilight ===== */
+[data-theme="dulac"]{--bg:#18263a;--ink:#f1e7d3;--muted:#a8b5c4;--accent:#e4a84c;--accent2:#6fa3a0;--paper:#22344d;--paper-ink:#f1e5cb;--line:rgba(228,168,76,.16);
+  --display:"Cinzel",serif;--display-weight:600;--body:"Spectral",serif;--ink-font:"Spectral",serif;--ink-size:18px;--rare:#6fa3a066;--title:#f6d38f;
+  --hero-overlay:linear-gradient(180deg,rgba(24,38,58,0) 30%,rgba(24,38,58,.8) 70%,#18263a 94%)}
+[data-theme="dulac"] .hero-deco{inset:14px;border:1px solid #e4a84c88;outline:1px solid #e4a84c44;outline-offset:5px}
+[data-theme="dulac"] .hero-title{letter-spacing:.05em;font-size:clamp(32px,9.6vw,54px)}
+
+/* ===== Albrecht Dürer: Renaissance study sheet ===== */
+[data-theme="durer"]{--bg:#efe6d1;--ink:#3b2f22;--muted:#7d6e5a;--accent:#8d5a2b;--accent2:#6d6a3b;--paper:#f8f2e2;--paper-ink:#3b2f22;--line:rgba(59,47,34,.12);
+  --display:"Grenze Gotisch",serif;--display-weight:600;--body:"Alegreya",serif;--ink-font:"Alegreya",serif;--ink-size:18px;--rare:#8d5a2b40;--radius:4px}
+[data-theme="durer"] .hero-art{margin:26px 26px 0;height:min(54svh,500px);background:#e9dcc0;box-shadow:inset 0 0 40px #c8b48c,0 20px 40px -26px #3b2f22}
+[data-theme="durer"] .hero-art img{object-fit:contain;mix-blend-mode:multiply}
+[data-theme="durer"] .hero-title{font-size:clamp(40px,12vw,68px)}
+
+/* ===== Franz Marc: Blue Rider shards ===== */
+[data-theme="marc"]{--bg:#1e2a6e;--ink:#fff5dc;--muted:#bfc6ea;--accent:#f4c22b;--accent2:#d8402b;--paper:#fff5dc;--paper-ink:#1e2a6e;--line:rgba(30,42,110,.12);
+  --display:"Bowlby One",sans-serif;--body:"Work Sans",sans-serif;--ink-font:"Work Sans",sans-serif;--ink-size:17px;--rare:#f4c22b88;--title:#f4c22b;
+  --hero-overlay:linear-gradient(170deg,transparent 35%,rgba(30,42,110,.86) 66%,#1e2a6e 92%)}
+[data-theme="marc"] .hero-deco::before{content:"";position:absolute;left:-10%;right:-10%;bottom:18%;height:38%;background:conic-gradient(from 200deg at 30% 60%,#d8402b55 0 40deg,transparent 40deg 110deg,#2d9b5a55 110deg 150deg,transparent 150deg);mix-blend-mode:screen}
+[data-theme="marc"] .hero-title{font-size:clamp(34px,10vw,56px);line-height:1.02;text-shadow:4px 4px 0 #d8402b}
+[data-theme="marc"] .page{border-radius:2px;clip-path:polygon(0 2%,100% 0,100% 98%,0 100%)}
+
+/* ===== Robert Delaunay: Orphism discs ===== */
+[data-theme="delaunay"]{--bg:#fbf1df;--ink:#1c2340;--muted:#5f6684;--accent:#e4572e;--accent2:#2a7fba;--paper:#fffaf0;--paper-ink:#1c2340;--line:rgba(28,35,64,.1);
+  --display:"Righteous",sans-serif;--body:"Nunito",sans-serif;--ink-font:"Nunito",sans-serif;--ink-size:18px;--rare:#f2c23066;--radius:999px;
+  --hero-overlay:linear-gradient(180deg,transparent 45%,rgba(251,241,223,.85) 74%,#fbf1df 94%)}
+[data-theme="delaunay"] .disc{position:absolute;width:90px;height:90px;border-radius:50%;transform:scale(var(--s));mix-blend-mode:multiply;opacity:.55;
+  background:conic-gradient(#e4572e 0 25%,#f2c230 0 50%,#2a7fba 0 75%,#1c2340 0);-webkit-mask:radial-gradient(circle,transparent 30%,#000 31% 44%,transparent 45% 58%,#000 59%);mask:radial-gradient(circle,transparent 30%,#000 31% 44%,transparent 45% 58%,#000 59%);animation:spin 12s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+[data-theme="delaunay"] .page{border-radius:28px}
+[data-theme="delaunay"] .step,[data-theme="delaunay"] .chip{border-radius:22px}
+
+/* ===== Adriaen Coorte: dark still life on a stone ledge ===== */
+[data-theme="coorte"]{--bg:#13100c;--ink:#efe5d3;--muted:#a59a86;--accent:#d2b277;--accent2:#7f915b;--paper:#1d1913;--paper-ink:#ecdcbf;--line:rgba(210,178,119,.14);
+  --display:"Gilda Display",serif;--body:"Cardo",serif;--ink-font:"Cardo",serif;--ink-size:19px;--prompt-style:italic;--rare:#d2b27744;--title:#f1dcb2}
+[data-theme="coorte"] .hero-art{margin:30px 24px 0;height:min(54svh,480px);box-shadow:0 0 0 10px #2b2318,0 0 0 12px #6b5532,0 30px 60px -20px #000}
+[data-theme="coorte"] .hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(70% 50% at 50% 30%,#2a2219,#13100c 70%)}
+
+/* ===== Chardin: kitchen genre painting ===== */
+[data-theme="chardin"]{--bg:#2a231b;--ink:#f3e6d1;--muted:#b9a98f;--accent:#cf7443;--accent2:#8d9c6b;--paper:#f6ebd8;--paper-ink:#2a231b;--line:rgba(42,35,27,.12);
+  --display:"Bodoni Moda",serif;--display-weight:500;--display-style:italic;--body:"Crimson Text",serif;--ink-font:"Crimson Text",serif;--ink-size:20px;--rare:#cf744355;--title:#f6d8b4;
+  --hero-overlay:linear-gradient(180deg,rgba(42,35,27,.05) 35%,rgba(42,35,27,.82) 68%,#2a231b 92%)}
+[data-theme="chardin"] .hero-art img{object-position:50% 30%;filter:sepia(.1) contrast(1.04)}
+[data-theme="chardin"] .page{box-shadow:0 0 0 1px #00000022,0 30px 60px -30px #000}
+
+/* ===== Burpee seed catalogue: seed packet ===== */
+[data-theme="burpee"]{--bg:#f4ecdc;--ink:#2c3b2a;--muted:#6f7a63;--accent:#c0392b;--accent2:#3e7b3a;--paper:#fffaf0;--paper-ink:#2c3b2a;--line:rgba(44,59,42,.12);
+  --display:"Rye",serif;--body:"Rokkitt",serif;--ink-font:"Rokkitt",serif;--ink-size:20px;--rare:#c0392b33;--radius:6px}
+[data-theme="burpee"] .hero-art{width:min(72vw,340px);margin:30px auto 0;height:min(56svh,520px);padding:10px;background:#fffaf0;border:2px dashed #2c3b2a;transform:rotate(-1.5deg);box-shadow:10px 12px 0 #3e7b3a}
+[data-theme="burpee"] .hero-copy{text-align:center}
+[data-theme="burpee"] .hero-cue{justify-content:center}
+[data-theme="burpee"] .hero-title{font-size:clamp(28px,8.4vw,46px);line-height:1.12}
+[data-theme="burpee"] .page{border:2px dashed #2c3b2a66}
+
+/* ===== William Morris: Strawberry Thief pattern ===== */
+[data-theme="morris"]{--bg:#1f2b45;--ink:#f3e9d2;--muted:#b4bccd;--accent:#d8495c;--accent2:#e3b23c;--paper:#f7f0dd;--paper-ink:#1f2b45;--line:rgba(31,43,69,.12);
+  --display:"Della Respira",serif;--body:"Gentium Book Plus",serif;--ink-font:"Gentium Book Plus",serif;--ink-size:18px;--rare:#e3b23c66;--title:#f7e2a8;
+  --hero-overlay:linear-gradient(180deg,rgba(31,43,69,.2) 25%,rgba(31,43,69,.88) 64%,#1f2b45 90%)}
+[data-theme="morris"] .page{border:10px solid #1f2b45;outline:2px solid #e3b23c;outline-offset:-6px}
+[data-theme="morris"] .hero-title{font-size:clamp(34px,10vw,56px)}
+
+/* ===== Audubon: Birds of America plate ===== */
+[data-theme="audubon"]{--bg:#f6f3ea;--ink:#2d3a2e;--muted:#737b6c;--accent:#c0262d;--accent2:#5a7a3a;--paper:#fffdf6;--paper-ink:#2d3a2e;--line:rgba(45,58,46,.1);
+  --display:"Cormorant SC",serif;--display-weight:600;--body:"Old Standard TT",serif;--ink-font:"Old Standard TT",serif;--ink-size:18px;--rare:#c0262d33;--radius:2px}
+[data-theme="audubon"] .hero-art{width:min(64vw,310px);margin:26px auto 0;height:min(62svh,580px);padding:12px;background:#fffdf6;box-shadow:0 0 0 1px #2d3a2e33,0 24px 40px -26px #2d3a2e}
+[data-theme="audubon"] .hero-art img{object-fit:contain}
+[data-theme="audubon"] .hero-copy{text-align:center}
+[data-theme="audubon"] .hero-cue{justify-content:center}
+[data-theme="audubon"] .hero-title{letter-spacing:.06em;font-size:clamp(30px,9vw,50px)}
+[data-theme="audubon"] .hero-deco::after{content:"Plate CLIX";position:absolute;left:0;right:0;top:calc(min(62svh,580px) + 32px);text-align:center;font:italic 13px/1 "Old Standard TT",serif;color:#737b6c}
+
+/* ===== Winsor McCay: Sunday comics ===== */
+[data-theme="nemo"]{--bg:#fff1bf;--ink:#151515;--muted:#5b5440;--accent:#e63946;--accent2:#2a9d8f;--paper:#fffdf4;--paper-ink:#151515;--line:rgba(0,0,0,.12);
+  --display:"Bangers",sans-serif;--display-track:.03em;--body:"Comic Neue",sans-serif;--ink-font:"Comic Neue",sans-serif;--ink-size:19px;--ink-weight:700;--rare:#2a9d8f55;--radius:4px;
+  --hero-overlay:linear-gradient(180deg,transparent 45%,rgba(255,241,191,.9) 74%,#fff1bf 94%)}
+[data-theme="nemo"] .hero-deco{background-image:radial-gradient(#e6394633 1.6px,transparent 2px);background-size:10px 10px}
+[data-theme="nemo"] .hero-title{font-size:clamp(44px,13vw,74px);color:#ffd23f;-webkit-text-stroke:2px #151515;text-shadow:4px 4px 0 #151515}
+[data-theme="nemo"] .page{border:3px solid #151515;border-radius:4px;box-shadow:6px 6px 0 #151515}
+[data-theme="nemo"] .step,[data-theme="nemo"] .chip,[data-theme="nemo"] .model-card{border:3px solid #151515;box-shadow:4px 4px 0 #151515}
+
+/* ===== Jessie Willcox Smith: soft nursery oval ===== */
+[data-theme="jws"]{--bg:#f4ece2;--ink:#4b3b34;--muted:#8a7a70;--accent:#b8672a;--accent2:#6b8fa3;--paper:#fffaf3;--paper-ink:#4b3b34;--line:rgba(75,59,52,.1);
+  --display:"Parisienne",cursive;--body:"Lora",serif;--ink-font:"Lora",serif;--ink-size:18px;--rare:#6b8fa344;--radius:22px}
+[data-theme="jws"] .hero-art{width:min(68vw,320px);margin:28px auto 0;height:min(54svh,480px);border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #fffaf3,0 0 0 8px #b8672a55,0 24px 40px -20px #4b3b34}
+[data-theme="jws"] .hero-copy{text-align:center}
+[data-theme="jws"] .hero-cue{justify-content:center}
+[data-theme="jws"] .hero-title{font-size:clamp(44px,13vw,70px);line-height:1.05}

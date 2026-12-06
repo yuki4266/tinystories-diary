@@ -3,12 +3,18 @@
 Run from the site root with a Python that has tiktoken and Pillow:
     python tools/build_data.py --repo ../ece661-tinystories --art /path/to/raw/art
 
-Stories are judged C9 continuations saved in
-key-results/p005_reproduction/judge_failure_examples.json. Scores are the
-dual-judge values stored there; nothing is re-scored here.
+Two sets of judged C9 continuations:
+- "failure": rows of key-results/p005_reproduction/judge_failure_examples.json,
+  which only keeps stories with at least one score of 3 or below.
+- "good": rows of judge_c9_all_stories.csv (all 8,550 judged stories), picked
+  from the top of the mean-of-four ranking.
+Scores are the dual-judge values stored there; nothing is re-scored here.
+Model averages are recomputed from the full CSV.
 """
 
 import argparse
+import ast
+import csv
 import json
 from pathlib import Path
 
@@ -21,6 +27,8 @@ ARCH = {
     'ref': ('8 layers × 256 wide', '19.70M params', 'reference'),
     'deep_narrow': ('14 layers × 224 wide', '20.18M params', 'deep & narrow'),
     'shallow_wide': ('4 layers × 304 wide', '20.35M params', 'shallow & wide'),
+    'deep_backbone': ('14 layers × 192 wide', '16.26M params', 'deep backbone'),
+    'shallow_backbone': ('4 layers × 368 wide', '25.76M params', 'shallow backbone'),
 }
 DATA = {
     'full': ('Full TinyStories', 'every story, 461M tokens'),
@@ -35,7 +43,7 @@ RELEASED = {
 }
 
 # idx = position among the C9 rows of judge_failure_examples.json
-STORIES = [
+FAILURES = [
     dict(idx=66, id='fox-night', title='The Fox Who Lent the Night a Blanket', theme='starry',
          art=('starry.jpg', 'Vincent van Gogh', 'Starry Night over the Rhône', '1888', 'Musée d’Orsay · Wikimedia Commons')),
     dict(idx=91, id='pumpkin', title='The Pumpkin Who Said Hello to the Sun', theme='arcimboldo',
@@ -86,6 +94,42 @@ STORIES = [
          art=('vangogh_bedroom.jpg', 'Vincent van Gogh', 'The Bedroom', '1889', 'Art Institute of Chicago')),
 ]
 
+# row = 0-based data row of judge_c9_all_stories.csv
+GOOD = [
+    dict(row=4275, id='duck-song', title='The Shy Duck Finds Her Voice', theme='koson',
+         art=('koson.jpg', 'Ohara Koson', 'Ducks in the Water', 'c. 1900–1930', 'Rijksmuseum · Wikimedia Commons')),
+    dict(row=7715, id='hello-spider', title='The Spider Who Only Wanted to Say Hello', theme='merian',
+         art=('merian.jpg', 'Maria Sibylla Merian', 'Metamorphosis insectorum Surinamensium, plate 18', '1705', 'British Library · Wikimedia Commons')),
+    dict(row=364, id='ice-cream', title='Alice, Ben and the Ice Cream Idea', theme='tenniel',
+         art=('tenniel.jpg', 'John Tenniel', 'The Nursery Alice', '1890', 'Wikimedia Commons')),
+    dict(row=2624, id='big-cabinet', title='The Tiny Door Inside the Big Cabinet', theme='nielsen',
+         art=('nielsen.jpg', 'Kay Nielsen', 'In Powder and Crinoline', '1913', 'Wikimedia Commons')),
+    dict(row=6622, id='emma-flowers', title='Emma Picks All the Good Flowers', theme='greenaway',
+         art=('greenaway.jpg', 'Kate Greenaway', 'Marigold Garden', '1885', 'Internet Archive · Wikimedia Commons')),
+    dict(row=347, id='kind-witch', title='The Witch Who Smiled Gently', theme='dulac',
+         art=('dulac.jpg', 'Edmund Dulac', 'Stories from Hans Andersen: The Snow Queen', '1911', 'Wikimedia Commons')),
+    dict(row=2590, id='carrot-nap', title='Lucy the Bunny Gets Better', theme='durer',
+         art=('durer.jpg', 'Albrecht Dürer', 'Young Hare', '1502', 'Albertina, Vienna · Wikimedia Commons')),
+    dict(row=2716, id='tiger-bunny', title='The Tiger Who Let the Bunny Play', theme='marc',
+         art=('marc.jpg', 'Franz Marc', 'The Tiger', '1912', 'Lenbachhaus, Munich · Wikimedia Commons')),
+    dict(row=2887, id='airplane', title='Dan and the Rainbow Airplane', theme='delaunay',
+         art=('delaunay.jpg', 'Robert Delaunay', 'Homage to Blériot', '1914', 'Wikimedia Commons')),
+    dict(row=2951, id='prune', title='Tom Finds a Sweet Prune', theme='coorte',
+         art=('coorte.jpg', 'Adriaen Coorte', 'Still Life with Asparagus', '1697', 'Rijksmuseum · Wikimedia Commons')),
+    dict(row=3950, id='jenny-helps', title='Jenny Helps Grandma Cook', theme='chardin',
+         art=('chardin.jpg', 'Jean Siméon Chardin', 'The Kitchen Maid', '1738', 'National Gallery of Art · Wikimedia Commons')),
+    dict(row=3832, id='pumpkin-talks', title='The Pumpkin Who Finally Had Someone to Talk To', theme='burpee',
+         art=('burpee.jpg', 'W. Atlee Burpee & Co.', 'Burpee’s Farm Annual, front cover', '1895', 'Wikimedia Commons')),
+    dict(row=5955, id='willa-door', title='Willa and the Door Under the Stairs', theme='morris',
+         art=('morris.jpg', 'William Morris', 'Strawberry Thief (textile)', 'designed 1883', 'Cooper Hewitt · Wikimedia Commons')),
+    dict(row=5503, id='red-bird', title='Jack, Sally and the Big Red Bird', theme='audubon',
+         art=('audubon.jpg', 'John James Audubon (engraved by Robert Havell)', 'Cardinal Grosbeak, Birds of America', '1833', 'National Gallery of Art · Wikimedia Commons')),
+    dict(row=6048, id='toy-car', title='Timmy Fits Into His Goal', theme='nemo',
+         art=('nemo.jpg', 'Winsor McCay', 'Little Nemo in Slumberland, 29 September', '1907', 'Wikimedia Commons')),
+    dict(row=5269, id='medicine', title='Jack Takes His Medicine', theme='jws',
+         art=('jws.jpg', 'Jessie Willcox Smith', 'Morning', 'early 1900s', 'Boston Public Library · Wikimedia Commons')),
+]
+
 
 def model_info(key):
     if key in RELEASED:
@@ -120,56 +164,78 @@ def tokenize(enc, text, allowed):
     return out
 
 
-def means(repo):
-    rows = {}
-    for rel in ('key-results/p007_vocab_filtering/condition_summary.csv',
-                'key-results/p005_reproduction/c9_dimension_means.csv'):
-        lines = (repo / rel).read_text().splitlines()
-        head = lines[0].split(',')
-        for line in lines[1:]:
-            cells = dict(zip(head, line.split(',')))
-            metric = cells.get('metric')
-            if not metric or not metric.startswith('c9/all/all/'):
-                continue
-            if cells.get('seed'):  # per-seed rows; the condition mean comes from condition_summary
-                continue
-            value = cells.get('mean') or cells.get('value')
-            rows.setdefault(cells['condition'], {}).setdefault(metric.rsplit('/', 1)[1], round(float(value), 2))
-    return rows
+SCORES = ('grammar', 'creativity', 'consistency', 'plot_coherence')
+
+
+def condition_of(row):
+    key = row['model_key']
+    if row['cohort'] == 'released':
+        return key
+    return key.split('-', 2)[2].rsplit('-s', 1)[0]
+
+
+def load_all(path):
+    rows = list(csv.DictReader(path.open(encoding='utf-8-sig')))
+    seen, uniq = set(), []
+    for r in rows:  # the reference runs appear in two cohorts: count them once
+        k = (r['model_key'], r['prompt_id'], r['seed'])
+        if k not in seen:
+            seen.add(k)
+            uniq.append(r)
+    avg = {}
+    for r in uniq:
+        a = avg.setdefault(condition_of(r), {s: [] for s in SCORES})
+        for s in SCORES:
+            a[s].append(float(r[s]))
+    avg = {c: {s.replace('plot_coherence', 'plot'): round(sum(v) / len(v), 2) for s, v in d.items()} for c, d in avg.items()}
+    return rows, uniq, avg
+
+
+def story_record(s, x, tag, enc, allowed, avg, art_dir, means_sorted):
+    m = model_info(x['model_key'])
+    file, artist, title, year, source = s['art']
+    img = Image.open(art_dir / file).convert('RGB')
+    img.thumbnail((1100, 1500))
+    img.save(ROOT / 'img' / f"{s['id']}.jpg", quality=80, optimize=True, progressive=True)
+    age = x['age_group']
+    if isinstance(age, str):
+        age = ast.literal_eval(age) if age.startswith('[') else [age]
+    scores = dict(grammar=float(x['grammar']), creativity=float(x['creativity']),
+                  consistency=float(x['consistency']), plot=float(x['plot_coherence']))
+    mean = sum(scores.values()) / 4
+    below = sum(v < mean for v in means_sorted) / len(means_sorted)
+    return dict(
+        id=s['id'], title=s['title'], theme=s['theme'], tag=tag, prompt_id=x['prompt_id'],
+        prompt=tokenize(enc, x['prompt'], allowed), story=tokenize(enc, x['completion'], allowed),
+        model=m, sample=int(x['seed']), scores=scores, age=age, beats=round(below * 100, 1),
+        avg=avg.get(condition_of(x) if 'cohort' in x else m['condition'], {}),
+        art=dict(src=f"img/{s['id']}.jpg", artist=artist, title=title, year=year, source=source,
+                 w=img.width, h=img.height),
+    )
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', type=Path, required=True)
+    ap.add_argument('--all', type=Path, required=True, help='judge_c9_all_stories.csv')
     ap.add_argument('--art', type=Path, required=True)
     args = ap.parse_args()
     enc = tiktoken.get_encoding('gpt2')  # GPT-Neo uses the GPT-2 BPE vocabulary
     allowed = set(json.loads((args.repo / 'key-results/p013_repro_fix/top10k_vocabulary.json').read_text())['allowed_ids'])
+    rows, uniq, avg = load_all(args.all)
+    means_sorted = sorted(float(r['mean_4']) for r in uniq)
     c9 = [x for x in json.loads((args.repo / 'key-results/p005_reproduction/judge_failure_examples.json').read_text())
           if x['task'] == 'c9']
-    avg = means(args.repo)
     out = []
-    for s in STORIES:
-        x = c9[s['idx']]
-        m = model_info(x['model_key'])
-        file, artist, title, year, source = s['art']
-        img = Image.open(args.art / file).convert('RGB')
-        img.thumbnail((1100, 1500))
-        img.save(ROOT / 'img' / f"{s['id']}.jpg", quality=80, optimize=True, progressive=True)
-        age = x['age_group'] if isinstance(x['age_group'], list) else [x['age_group']]
-        out.append(dict(
-            id=s['id'], title=s['title'], theme=s['theme'], prompt_id=x['prompt_id'],
-            prompt=tokenize(enc, x['prompt'], allowed), story=tokenize(enc, x['completion'], allowed),
-            model=m, sample=x['seed'],
-            scores=dict(grammar=float(x['grammar']), creativity=float(x['creativity']),
-                        consistency=float(x['consistency']), plot=float(x['plot_coherence'])),
-            resolution=x['resolution'], age=age,
-            avg={k.replace('plot_coherence', 'plot'): v for k, v in avg.get(m['condition'], {}).items()},
-            art=dict(src=f"img/{s['id']}.jpg", artist=artist, title=title, year=year, source=source,
-                     w=img.width, h=img.height),
-        ))
-    (ROOT / 'data' / 'stories.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
-    print(len(out), 'stories;', sum(len(s['story']) for s in out), 'story tokens')
+    for s in GOOD:
+        out.append(story_record(s, rows[s['row']], 'good', enc, allowed, avg, args.art, means_sorted))
+    for s in FAILURES:
+        x = dict(c9[s['idx']])
+        x['cohort'] = 'released' if x['model_key'].startswith('released') else 'ours'
+        out.append(story_record(s, x, 'failure', enc, allowed, avg, args.art, means_sorted))
+    meta = dict(total=len(uniq), low_share=round(sum(min(float(r[k]) for k in SCORES) <= 3 for r in uniq) / len(uniq) * 100, 1))
+    (ROOT / 'data' / 'stories.json').write_text(json.dumps(dict(meta=meta, stories=out), ensure_ascii=False, separators=(',', ':')))
+    print(len(out), 'stories;', meta, sum(len(s['story']) for s in out), 'story tokens')
 
 
 if __name__ == '__main__':

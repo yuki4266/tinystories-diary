@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=4">
-<link rel="stylesheet" href="assets/themes.css?v=4">
-<link rel="stylesheet" href="assets/explain.css?v=4">
+<link rel="stylesheet" href="assets/app.css?v=6">
+<link rel="stylesheet" href="assets/themes.css?v=6">
+<link rel="stylesheet" href="assets/explain.css?v=6">
 </head>
 <body class="is-loading">
 
@@ -32,6 +32,7 @@
     <div class="hero-art"><img id="heroImg" alt="" decoding="async"></div>
     <div class="hero-deco" aria-hidden="true"></div>
     <div class="hero-copy">
+      <p class="tag" id="heroTag"></p>
       <p class="kicker" id="heroKicker">Story · <span id="heroCount"></span></p>
       <h1 class="hero-title" id="heroTitle"></h1>
       <p class="hero-by">written by <b id="heroModel"></b></p>
@@ -42,24 +43,30 @@
   <section class="diary" id="diary">
     <div class="diary-head">
       <p class="kicker">The diary</p>
-      <h2>Ink appears one token at a time.</h2>
-      <p class="sub">A human wrote the first lines. The model read them and kept going, choosing one small piece of text (a <em>token</em>) at a time, each choice depending on everything before it.</p>
-      <button class="btn btn-ghost" id="autoplay" type="button"><span class="play-ico"></span><span class="lbl">Write it for me</span></button>
+      <h2>Watch it write, one token at a time.</h2>
+      <p class="sub">A person wrote the first lines. Then the model takes over in a loop: read every token so far, score all 50,257 possible next tokens, roll a weighted die to pick one, add it, repeat. Each word below appears at the moment the model picked it.</p>
+      <div class="gen-ctrl">
+        <button class="btn" id="genPlay" type="button"><span class="play-ico"></span><span class="lbl">Start writing</span></button>
+        <button class="btn btn-ghost" id="genFast" type="button">Faster ×3</button>
+        <button class="btn btn-ghost" id="genSkip" type="button">Skip</button>
+      </div>
     </div>
     <article class="page" id="page">
-      <p class="who who-human">✍︎ A human began</p>
-      <div class="ink prompt" id="promptInk"></div>
-      <p class="who who-model">✒︎ The model continued</p>
-      <div class="ink story" id="storyInk"></div>
-      <p class="eos" id="eos"><span>&lt;|endoftext|&gt;</span> the model chose to stop here</p>
+      <div class="flow" id="flow" aria-hidden="true">
+        <span class="who who-human" data-block="human">✍︎ A person began</span>
+        <span class="who who-model" data-block="model">✒︎ The model continued</span>
+        <i class="blot" id="blot"></i>
+        <span class="caret" id="caret"></span>
+      </div>
+      <p class="sr-only" id="srText"></p>
+      <p class="eos" id="eos"><span>&lt;|endoftext|&gt;</span> the model picked “end of story” here</p>
+      <p class="touch-hint" id="touchHint">✋ Drag a finger across the page: the ink moves out of your way.</p>
     </article>
   </section>
 
   <aside class="hud" id="hud" aria-live="off">
-    <div class="hud-row">
-      <span class="hud-label">token</span><b id="hudIdx">0</b><span class="hud-of">/ <span id="hudTotal">0</span></span>
-    </div>
-    <div class="hud-tok"><code id="hudTok">·</code><span class="hud-id">#<span id="hudId">—</span></span><span class="hud-rare" id="hudRare">rare</span></div>
+    <div class="hud-row"><span class="hud-label">step</span><b id="hudIdx">0</b><span class="hud-of">/ <span id="hudTotal">0</span></span><span class="hud-ctx" id="hudCtx"></span></div>
+    <div class="hud-tok"><span class="hud-pick">picked</span><code id="hudTok">·</code><span class="hud-id">#<span id="hudId">—</span></span><span class="hud-rare" id="hudRare">rare</span></div>
     <div class="hud-pipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </aside>
 
@@ -73,18 +80,10 @@
   <section class="rate rate-ai" id="rateAi">
     <p class="kicker">AI rate</p>
     <h2>What the AI judges said</h2>
-    <p class="sub">Two LLM judges read the beginning and the continuation and graded the continuation from 1 to 10. Scores are their mean (a third judge settles any gap above 2). The thin mark is this model’s average over all of its graded stories (50 beginnings × 3 tries, every training seed).</p>
+    <div class="tag-note" id="tagNote"></div>
+    <p class="sub">Two LLM judges read the beginning and the continuation and graded the continuation from 1 to 10. Scores are their mean (a third judge settles any gap above 2). The dark tick on each bar is this model’s average over all of its graded stories.</p>
     <div class="bars" id="aiBars"></div>
     <div class="ai-summary" id="aiSummary"></div>
-  </section>
-
-  <section class="rate rate-human" id="rateHuman">
-    <p class="kicker">Human rate</p>
-    <h2>Now you grade it</h2>
-    <p class="sub">Same four questions, same 1–10 scale. Your scores stay on this phone.</p>
-    <div class="sliders" id="humanSliders"></div>
-    <button class="btn" id="saveRating" type="button">Save my score</button>
-    <div class="compare" id="compare" hidden></div>
   </section>
 
   <section class="reroll" id="reroll">
@@ -109,10 +108,10 @@
 
 <div class="wipe" id="wipe" aria-hidden="true"><span id="wipeDie">⚀</span></div>
 
-<script src="assets/vendor/gsap.min.js?v=4"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/lenis.min.js?v=4"></script>
-<script src="assets/app.js?v=4"></script>
-<script src="assets/explain.js?v=4"></script>
+<script src="assets/vendor/gsap.min.js?v=6"></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=6"></script>
+<script src="assets/vendor/lenis.min.js?v=6"></script>
+<script src="assets/app.js?v=6"></script>
+<script src="assets/explain.js?v=6"></script>
 </body>
 </html>
