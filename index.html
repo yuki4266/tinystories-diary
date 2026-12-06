@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1e9d8">
+<title>Tiny Diaries · stories written by tiny language models</title>
+<meta name="description" content="Scan, roll a die, and watch a tiny language model write a story one token at a time. ECE 661 Group 7, Duke.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="assets/app.css?v=4">
+<link rel="stylesheet" href="assets/themes.css?v=4">
+<link rel="stylesheet" href="assets/explain.css?v=4">
+</head>
+<body class="is-loading">
+
+<header class="bar" id="bar">
+  <a class="bar-brand" href="#" data-view="story" aria-label="Tiny Diaries">
+    <span class="brand-dot"></span><span>Tiny&nbsp;Diaries</span>
+  </a>
+  <nav class="bar-tabs" role="tablist">
+    <button role="tab" class="tab is-on" data-view="story" aria-selected="true">Story</button>
+    <button role="tab" class="tab" data-view="explain" aria-selected="false">How it works</button>
+  </nav>
+  <div class="bar-progress"><i id="barProgress"></i></div>
+</header>
+
+<!-- ============ STORY VIEW ============ -->
+<main id="view-story" class="view is-on" data-theme="">
+  <section class="hero" id="hero">
+    <div class="hero-art"><img id="heroImg" alt="" decoding="async"></div>
+    <div class="hero-deco" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="kicker" id="heroKicker">Story · <span id="heroCount"></span></p>
+      <h1 class="hero-title" id="heroTitle"></h1>
+      <p class="hero-by">written by <b id="heroModel"></b></p>
+      <p class="hero-cue"><span>scroll to watch it write</span><i></i></p>
+    </div>
+  </section>
+
+  <section class="diary" id="diary">
+    <div class="diary-head">
+      <p class="kicker">The diary</p>
+      <h2>Ink appears one token at a time.</h2>
+      <p class="sub">A human wrote the first lines. The model read them and kept going, choosing one small piece of text (a <em>token</em>) at a time, each choice depending on everything before it.</p>
+      <button class="btn btn-ghost" id="autoplay" type="button"><span class="play-ico"></span><span class="lbl">Write it for me</span></button>
+    </div>
+    <article class="page" id="page">
+      <p class="who who-human">✍︎ A human began</p>
+      <div class="ink prompt" id="promptInk"></div>
+      <p class="who who-model">✒︎ The model continued</p>
+      <div class="ink story" id="storyInk"></div>
+      <p class="eos" id="eos"><span>&lt;|endoftext|&gt;</span> the model chose to stop here</p>
+    </article>
+  </section>
+
+  <aside class="hud" id="hud" aria-live="off">
+    <div class="hud-row">
+      <span class="hud-label">token</span><b id="hudIdx">0</b><span class="hud-of">/ <span id="hudTotal">0</span></span>
+    </div>
+    <div class="hud-tok"><code id="hudTok">·</code><span class="hud-id">#<span id="hudId">—</span></span><span class="hud-rare" id="hudRare">rare</span></div>
+    <div class="hud-pipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </aside>
+
+  <section class="made" id="made">
+    <p class="kicker">How this one was made</p>
+    <h2>Behind the page</h2>
+    <div class="steps" id="steps"></div>
+    <div class="model-card" id="modelCard"></div>
+  </section>
+
+  <section class="rate rate-ai" id="rateAi">
+    <p class="kicker">AI rate</p>
+    <h2>What the AI judges said</h2>
+    <p class="sub">Two LLM judges read the beginning and the continuation and graded the continuation from 1 to 10. Scores are their mean (a third judge settles any gap above 2). The thin mark is this model’s average over all of its graded stories (50 beginnings × 3 tries, every training seed).</p>
+    <div class="bars" id="aiBars"></div>
+    <div class="ai-summary" id="aiSummary"></div>
+  </section>
+
+  <section class="rate rate-human" id="rateHuman">
+    <p class="kicker">Human rate</p>
+    <h2>Now you grade it</h2>
+    <p class="sub">Same four questions, same 1–10 scale. Your scores stay on this phone.</p>
+    <div class="sliders" id="humanSliders"></div>
+    <button class="btn" id="saveRating" type="button">Save my score</button>
+    <div class="compare" id="compare" hidden></div>
+  </section>
+
+  <section class="reroll" id="reroll">
+    <p class="kicker">Another one?</p>
+    <h2>Roll for a new story</h2>
+    <button class="die big" id="dieBig" type="button" aria-label="Roll the die for another story">
+      <span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span>
+    </button>
+    <p class="seen" id="seen"></p>
+    <figure class="credit" id="credit"></figure>
+  </section>
+</main>
+
+<!-- ============ EXPLAIN VIEW ============ -->
+<main id="view-explain" class="view" hidden>
+  <div id="explainRoot"></div>
+</main>
+
+<button class="die fab" id="dieFab" type="button" aria-label="Roll the die for another story">
+  <span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span>
+</button>
+
+<div class="wipe" id="wipe" aria-hidden="true"><span id="wipeDie">⚀</span></div>
+
+<script src="assets/vendor/gsap.min.js?v=4"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
+<script src="assets/explain.js?v=4"></script>
+</body>
+</html>

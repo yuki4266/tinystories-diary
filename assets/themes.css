@@ -1,0 +1,182 @@
+/* One look per story. Each theme sets palette + type, then a hero layout. */
+
+/* ---- shared hero layouts ---- */
+/* framed: art sits inside a shape on a plain ground */
+[data-layout="framed"] .hero{justify-content:flex-start}
+[data-layout="framed"] .hero-art{position:relative;inset:auto;margin:22px 22px 0;height:min(56svh,520px);z-index:0}
+[data-layout="framed"] .hero::after{display:none}
+[data-layout="framed"] .hero-copy{padding-top:22px}
+
+/* ===== 1 Starry night (Van Gogh) ===== */
+[data-theme="starry"]{--bg:#0b1533;--ink:#f6ecc4;--muted:#a9b3d6;--accent:#f4c542;--accent2:#5f86d9;--paper:#13204a;--paper-ink:#f6ecc4;--line:rgba(244,197,66,.14);
+  --display:"Cormorant Garamond",serif;--display-weight:600;--display-style:italic;--body:"EB Garamond",serif;--ink-font:"EB Garamond",serif;--ink-size:19px;--rare:#5f86d9aa;
+  --hero-overlay:linear-gradient(180deg,rgba(11,21,51,.1) 20%,rgba(11,21,51,.75) 62%,#0b1533 92%);--title:#fbe9a6}
+[data-theme="starry"] .hero-title{text-shadow:0 0 30px rgba(244,197,66,.45)}
+[data-theme="starry"] .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6c8;box-shadow:0 0 8px 2px #f4c54299;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.6)}}
+
+/* ===== 2 Arcimboldo ===== */
+[data-theme="arcimboldo"]{--bg:#1f1b10;--ink:#f3e6c6;--muted:#bdae86;--accent:#e57a2c;--accent2:#7c8f2f;--paper:#f3e6c6;--paper-ink:#2b230f;--line:rgba(43,35,15,.13);
+  --display:"Playfair Display SC",serif;--display-weight:700;--body:"Cormorant Garamond",serif;--ink-font:"Cormorant Garamond",serif;--ink-size:20px;--ink-weight:500;--rare:#e57a2c66;--title:#f7c178}
+[data-theme="arcimboldo"] .hero-art{border-radius:50%/42%;overflow:hidden;box-shadow:0 0 0 6px #1f1b10,0 0 0 9px #c9a24a,0 0 0 16px #1f1b10,0 0 0 18px #c9a24a66;margin:30px 40px 0}
+[data-theme="arcimboldo"] .hero-copy{text-align:center}
+[data-theme="arcimboldo"] .hero-cue{justify-content:center}
+
+/* ===== 3 Hokusai ===== */
+[data-theme="hokusai"]{--bg:#efe5cf;--ink:#1c2b4f;--muted:#5f6b86;--accent:#b5372c;--accent2:#2e5c8a;--paper:#f8f1e1;--paper-ink:#1c2b4f;--line:rgba(28,43,79,.12);
+  --display:"Shippori Mincho",serif;--display-weight:800;--body:"Shippori Mincho",serif;--ink-font:"Shippori Mincho",serif;--ink-size:18px;--rare:#b5372c40;--radius:4px}
+[data-theme="hokusai"] .hero-art{margin:22px 16px 0;padding:10px;background:#f8f1e1;box-shadow:0 1px 0 #d9ccb0,0 24px 40px -26px #1c2b4f;height:auto}
+[data-theme="hokusai"] .hero-art img{height:auto;aspect-ratio:auto}
+[data-theme="hokusai"] .hero-copy{padding-right:70px}
+[data-theme="hokusai"] .hero-deco::after{content:"小さな物語";position:absolute;right:20px;top:calc(100% - 330px);writing-mode:vertical-rl;font:800 15px/1 "Shippori Mincho",serif;letter-spacing:.3em;color:#fff;background:#b5372c;padding:12px 7px;border-radius:3px}
+
+/* ===== 4 Monet ===== */
+[data-theme="monet"]{--bg:#dfe8e3;--ink:#284652;--muted:#5d7a80;--accent:#8c6fbf;--accent2:#5aa38f;--paper:#f4f6ef;--paper-ink:#284652;--line:rgba(40,70,82,.1);
+  --display:"Cormorant Infant",serif;--display-weight:500;--display-style:italic;--body:"Cormorant Infant",serif;--ink-font:"Cormorant Infant",serif;--ink-size:20px;--ink-weight:500;--rare:#8c6fbf40;--radius:28px;
+  --hero-overlay:radial-gradient(120% 70% at 50% 30%,transparent 30%,#dfe8e3 78%)}
+[data-theme="monet"] .hero-art img{filter:saturate(1.15)}
+[data-theme="monet"] .page{border-radius:30px}
+[data-theme="monet"] .hero-deco::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 20% 70%,#8c6fbf33,transparent 30%),radial-gradient(circle at 80% 30%,#5aa38f33,transparent 35%);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.08)}}
+
+/* ===== 5 Rousseau ===== */
+[data-theme="rousseau"]{--bg:#10251a;--ink:#f0f1d8;--muted:#a9c19b;--accent:#f0a73a;--accent2:#5e9e4b;--paper:#183524;--paper-ink:#f0f1d8;--line:rgba(240,167,58,.15);
+  --display:"Abril Fatface",serif;--body:"Lora",serif;--ink-font:"Lora",serif;--ink-size:18px;--rare:#f0a73a55;--title:#ffd27a;
+  --hero-overlay:linear-gradient(180deg,rgba(16,37,26,0) 35%,rgba(16,37,26,.85) 70%,#10251a)}
+[data-theme="rousseau"] .hero-art img{object-position:28% 50%}
+[data-theme="rousseau"] .hero-title{text-shadow:3px 3px 0 #5e9e4b}
+
+/* ===== 6 Hammershøi ===== */
+[data-theme="hammershoi"]{--bg:#d8d5ce;--ink:#2a2a29;--muted:#6d6a64;--accent:#7b6a55;--accent2:#9c958a;--paper:#e7e4dd;--paper-ink:#2a2a29;--line:rgba(42,42,41,.09);
+  --display:"Jost",sans-serif;--display-weight:300;--display-case:uppercase;--display-track:.12em;--body:"Jost",sans-serif;--ink-font:"Libre Caslon Text",serif;--ink-size:17px;--rare:#7b6a5530;--radius:0px}
+[data-theme="hammershoi"] .hero-art{margin:40px 54px 0;height:min(54svh,500px);box-shadow:none;outline:1px solid #2a2a2933;outline-offset:12px}
+[data-theme="hammershoi"] .hero-title{font-size:clamp(26px,7.4vw,40px);line-height:1.2}
+[data-theme="hammershoi"] .page{box-shadow:none;border:1px solid #2a2a2922;border-radius:0}
+
+/* ===== 7 Manuscript ===== */
+[data-theme="manuscript"]{--bg:#142463;--ink:#f6e9c9;--muted:#c3b996;--accent:#d8a93a;--accent2:#b8352c;--paper:#f3e5c2;--paper-ink:#2b1d10;--line:rgba(43,29,16,.1);
+  --display:"UnifrakturMaguntia",serif;--body:"IM Fell English",serif;--ink-font:"IM Fell English",serif;--ink-size:19px;--rare:#d8a93a66;--title:#f2cf6a;--radius:4px}
+[data-theme="manuscript"] .hero-art{border:10px solid transparent;border-image:repeating-linear-gradient(45deg,#d8a93a 0 8px,#b8352c 8px 12px,#d8a93a 12px 20px,#142463 20px 24px) 14;margin:24px 20px 0}
+[data-theme="manuscript"] .story .tok:first-child{float:left;font:400 64px/.8 "UnifrakturMaguntia",serif;color:#b8352c;margin:6px 8px 0 0}
+[data-theme="manuscript"] .page{border:3px double #d8a93a}
+
+/* ===== 8 Storybook (Leslie Brooke) ===== */
+[data-theme="storybook"]{--bg:#fbf2df;--ink:#4b3424;--muted:#8a6c55;--accent:#d55c45;--accent2:#6f9a6a;--paper:#fffaf0;--paper-ink:#4b3424;--line:rgba(75,52,36,.1);
+  --display:"Fraunces",serif;--display-weight:900;--body:"Fraunces",serif;--ink-font:"Fraunces",serif;--ink-size:18px;--rare:#d55c4540;--radius:26px}
+[data-theme="storybook"] .hero-art{border-radius:44% 44% 26px 26px/30% 30% 26px 26px;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 3px #d55c45,0 20px 40px -20px #4b3424}
+[data-theme="storybook"] .hero-title{color:#d55c45;-webkit-text-stroke:0}
+
+/* ===== 9 Kandinsky (glitched) ===== */
+[data-theme="kandinsky"]{--bg:#f2ecdf;--ink:#111;--muted:#555;--accent:#d8322e;--accent2:#2849c9;--paper:#fffdf6;--paper-ink:#111;--line:rgba(0,0,0,.08);
+  --display:"Space Grotesk",sans-serif;--display-weight:700;--body:"Space Grotesk",sans-serif;--ink-font:"Space Mono",monospace;--ink-size:15px;--lh:1.9em;--rare:#f2c230;--radius:0px}
+[data-theme="kandinsky"] .hero-art{transform:rotate(-4deg);border:3px solid #111}
+[data-theme="kandinsky"] .hero-deco::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#2849c9;mix-blend-mode:multiply;right:-30px;top:30px}
+[data-theme="kandinsky"] .hero-deco::after{content:"";position:absolute;width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-bottom:120px solid #f2c230;left:-20px;top:50%;mix-blend-mode:multiply}
+[data-theme="kandinsky"] .hero-title{text-shadow:2px 0 #d8322e,-2px 0 #2849c9}
+[data-theme="kandinsky"] .tok.rare.on{animation:glitch .35s steps(2) 3;background:#f2c230}
+@keyframes glitch{0%{transform:translate(2px,-1px);text-shadow:2px 0 #d8322e}50%{transform:translate(-2px,1px);text-shadow:-2px 0 #2849c9}100%{transform:none}}
+
+/* ===== 10 Caillebotte ===== */
+[data-theme="caillebotte"]{--bg:#c7ced2;--ink:#1d2830;--muted:#55636d;--accent:#8a6a47;--accent2:#53697a;--paper:#e7e9e7;--paper-ink:#1d2830;--line:rgba(29,40,48,.1);
+  --display:"Bodoni Moda",serif;--display-weight:600;--display-style:italic;--body:"Libre Bodoni",serif;--ink-font:"Libre Bodoni",serif;--ink-size:17.5px;--rare:#8a6a4740;
+  --hero-overlay:linear-gradient(180deg,rgba(199,206,210,0) 40%,rgba(199,206,210,.9) 75%,#c7ced2)}
+[data-theme="caillebotte"] .hero-art img{object-position:70% 50%}
+[data-theme="caillebotte"] .hero-deco{background:repeating-linear-gradient(105deg,transparent 0 22px,rgba(255,255,255,.22) 22px 23px);background-size:200% 200%;animation:rain .7s linear infinite;opacity:.7}
+@keyframes rain{to{background-position:-60px 160px}}
+
+/* ===== 11 John Bauer ===== */
+[data-theme="bauer"]{--bg:#16190f;--ink:#ece0c2;--muted:#a5a37f;--accent:#c9b46a;--accent2:#6f8150;--paper:#1f2416;--paper-ink:#ece0c2;--line:rgba(201,180,106,.13);
+  --display:"Uncial Antiqua",serif;--body:"Alegreya",serif;--ink-font:"Alegreya",serif;--ink-size:18.5px;--rare:#6f815077;--title:#e9d9a0;
+  --hero-overlay:linear-gradient(180deg,rgba(22,25,15,.1) 30%,rgba(22,25,15,.85) 70%,#16190f)}
+[data-theme="bauer"] .hero-deco::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 62%,rgba(233,217,160,.18),transparent 70%);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+
+/* ===== 12 Carl Larsson ===== */
+[data-theme="larsson"]{--bg:#f5eee0;--ink:#2f5137;--muted:#6f7f68;--accent:#c23b2e;--accent2:#e3a83a;--paper:#fffbf2;--paper-ink:#2f5137;--line:rgba(47,81,55,.12);
+  --display:"Josefin Sans",sans-serif;--display-weight:700;--display-case:uppercase;--display-track:.03em;--body:"Lora",serif;--ink-font:"Lora",serif;--ink-size:17.5px;--rare:#e3a83a55;--radius:10px}
+[data-theme="larsson"] .hero-art{border:8px solid #fffbf2;box-shadow:0 0 0 2px #2f5137}
+[data-theme="larsson"] .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,#c23b2e 0 14px,#fffbf2 14px 18px,#2f5137 18px 32px,#fffbf2 32px 36px)}
+[data-theme="larsson"] .page{border-top:10px solid transparent;border-image:repeating-linear-gradient(90deg,#c23b2e 0 10px,#e3a83a 10px 20px) 10}
+
+/* ===== 13 Mucha ===== */
+[data-theme="mucha"]{--bg:#efdfbd;--ink:#5a361a;--muted:#8d6a48;--accent:#b9622a;--accent2:#6d7f4c;--paper:#f8ecd2;--paper-ink:#4d2e15;--line:rgba(90,54,26,.12);
+  --display:"Cinzel Decorative",serif;--display-weight:700;--body:"Marcellus",serif;--ink-font:"Marcellus",serif;--ink-size:17.5px;--rare:#b9622a40;--radius:999px 999px 18px 18px}
+[data-theme="mucha"] .hero-art{border-radius:999px 999px 14px 14px;overflow:hidden;box-shadow:0 0 0 5px #efdfbd,0 0 0 8px #b9622a,0 0 0 16px #efdfbd,0 0 0 17px #b9622a}
+[data-theme="mucha"] .hero-title{font-size:clamp(30px,8.6vw,50px);text-align:center}
+[data-theme="mucha"] .hero-copy{text-align:center}
+[data-theme="mucha"] .hero-cue{justify-content:center}
+[data-theme="mucha"] .page{border-radius:120px 120px 10px 10px;padding-top:50px}
+
+/* ===== 14 Vermeer ===== */
+[data-theme="vermeer"]{--bg:#17150f;--ink:#f1e2bc;--muted:#b7a77f;--accent:#e2b23c;--accent2:#2d58a3;--paper:#f1e5c8;--paper-ink:#2a2416;--line:rgba(42,36,22,.1);
+  --display:"Playfair Display",serif;--display-weight:600;--display-style:italic;--body:"Libre Caslon Text",serif;--ink-font:"Libre Caslon Text",serif;--ink-size:17px;--rare:#2d58a333;--title:#f6d47a;
+  --hero-overlay:linear-gradient(100deg,rgba(255,236,170,.18) 0%,transparent 30%),linear-gradient(180deg,rgba(23,21,15,0) 45%,rgba(23,21,15,.88) 74%,#17150f)}
+[data-theme="vermeer"] .hero-art img{object-position:50% 30%}
+
+/* ===== 15 Toulouse-Lautrec ===== */
+[data-theme="lautrec"]{--bg:#ead9b2;--ink:#171512;--muted:#5e5340;--accent:#c7342a;--accent2:#2f6a4e;--paper:#f6ead0;--paper-ink:#171512;--line:rgba(23,21,18,.12);
+  --display:"Rye",serif;--body:"Alegreya Sans",sans-serif;--ink-font:"Alegreya Sans",sans-serif;--ink-size:18px;--rare:#c7342a40;--radius:0}
+[data-theme="lautrec"] .hero-art{margin:0;height:62svh;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
+[data-theme="lautrec"] .hero-title{background:#c7342a;color:#ead9b2;display:inline;padding:0 .18em;line-height:1.24;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-size:clamp(32px,9.5vw,54px)}
+
+/* ===== 16 Klimt ===== */
+[data-theme="klimt"]{--bg:#1b170e;--ink:#f3e2ad;--muted:#bba870;--accent:#d1a72c;--accent2:#7a8f6a;--paper:#241e12;--paper-ink:#f3e2ad;--line:rgba(209,167,44,.15);
+  --display:"Italiana",serif;--body:"Tenor Sans",sans-serif;--ink-font:"Tenor Sans",sans-serif;--ink-size:17px;--rare:#d1a72c55;--title:#f1cf63}
+[data-theme="klimt"] .hero-art{margin:22px 70px 0;border-radius:999px 999px 0 0;overflow:hidden;box-shadow:0 0 0 2px #d1a72c,0 0 0 10px #1b170e,0 0 0 11px #d1a72c88}
+[data-theme="klimt"] .hero-deco{background-image:radial-gradient(circle,#d1a72c55 1.5px,transparent 2px),radial-gradient(circle,#d1a72c33 1px,transparent 1.5px);background-size:22px 22px,11px 11px}
+[data-theme="klimt"] .page{background-image:none;border:1px solid #d1a72c55}
+
+/* ===== 17 Cassatt ===== */
+[data-theme="cassatt"]{--bg:#e4edf2;--ink:#21415b;--muted:#5b7488;--accent:#3b84b8;--accent2:#d9a07a;--paper:#f5f8fa;--paper-ink:#21415b;--line:rgba(33,65,91,.09);
+  --display:"Playfair Display",serif;--display-weight:500;--display-style:italic;--body:"Crimson Pro",serif;--ink-font:"Crimson Pro",serif;--ink-size:19.5px;--rare:#3b84b840;--radius:24px;
+  --hero-overlay:linear-gradient(180deg,rgba(228,237,242,0) 45%,rgba(228,237,242,.92) 76%,#e4edf2)}
+[data-theme="cassatt"] .hero-art img{object-position:40% 50%}
+
+/* ===== 18 Howard Pyle ===== */
+[data-theme="pyle"]{--bg:#e6d8b8;--ink:#2b2117;--muted:#6f5c43;--accent:#8e1f1f;--accent2:#3d5a66;--paper:#efe3c6;--paper-ink:#2b2117;--line:rgba(43,33,23,.12);
+  --display:"Pirata One",serif;--body:"IM Fell DW Pica",serif;--ink-font:"IM Fell DW Pica",serif;--ink-size:18.5px;--rare:#8e1f1f40;--radius:6px}
+[data-theme="pyle"] .hero-art{filter:sepia(.55) contrast(1.05);border:2px dashed #8e1f1f;padding:8px;background:#efe3c6;transform:rotate(1.5deg)}
+[data-theme="pyle"] .hero-deco::after{content:"✕";position:absolute;right:30px;top:calc(var(--bar-h) + 30svh);font:900 54px/1 serif;color:#8e1f1f;transform:rotate(-8deg)}
+[data-theme="pyle"] .page{box-shadow:inset 0 0 60px rgba(110,80,40,.35),0 20px 40px -24px #000}
+
+/* ===== 19 Beatrix Potter ===== */
+[data-theme="potter"]{--bg:#f3f0e6;--ink:#3b4838;--muted:#76806f;--accent:#46679f;--accent2:#9fb17b;--paper:#fbf9f2;--paper-ink:#3b4838;--line:rgba(59,72,56,.09);
+  --display:"Libre Baskerville",serif;--display-weight:400;--display-style:italic;--body:"Libre Baskerville",serif;--ink-font:"Libre Baskerville",serif;--ink-size:16.5px;--lh:1.95em;--rare:#9fb17b66}
+[data-theme="potter"] .hero-art{margin:34px auto 0;width:min(62vw,300px);height:auto;box-shadow:0 18px 40px -18px #3b4838}
+[data-theme="potter"] .hero-art img{height:auto}
+[data-theme="potter"] .hero-copy{text-align:center}
+[data-theme="potter"] .hero-cue{justify-content:center}
+[data-theme="potter"] .hero-title{font-size:clamp(30px,8.6vw,46px)}
+
+/* ===== 20 Haeckel ===== */
+[data-theme="haeckel"]{--bg:#f1eee2;--ink:#21402d;--muted:#647560;--accent:#a6782f;--accent2:#5b8a62;--paper:#faf8ef;--paper-ink:#21402d;--line:rgba(33,64,45,.1);
+  --display:"Cormorant SC",serif;--display-weight:600;--body:"Cormorant Garamond",serif;--ink-font:"Cormorant Garamond",serif;--ink-size:19.5px;--ink-weight:500;--rare:#a6782f40;--radius:2px}
+[data-theme="haeckel"] .hero-art{border:1px solid #21402d;padding:10px;background:#faf8ef}
+[data-theme="haeckel"] .hero-deco::after{content:"Tafel 92 · Filicinae";position:absolute;left:34px;top:30px;font:500 11px/1 "Space Mono",monospace;letter-spacing:.2em;text-transform:uppercase;background:#faf8ef;padding:4px 8px;color:#21402d}
+
+/* ===== 21 Steinlen Chat Noir ===== */
+[data-theme="chatnoir"]{--bg:#f2dfb8;--ink:#121110;--muted:#6a5a3e;--accent:#d2402a;--accent2:#e3a72f;--paper:#fff3da;--paper-ink:#121110;--line:rgba(18,17,16,.1);
+  --display:"Yeseva One",serif;--body:"Alegreya",serif;--ink-font:"Alegreya",serif;--ink-size:18px;--rare:#d2402a40;--radius:8px}
+[data-theme="chatnoir"] .hero-art{margin:22px 22px 0;height:min(60svh,560px);border-radius:12px;overflow:hidden;border:4px solid #121110}
+[data-theme="chatnoir"] .hero-art img{object-position:50% 30%}
+[data-theme="chatnoir"] .hero-title{color:#d2402a}
+
+/* ===== 22 Redon ===== */
+[data-theme="redon"]{--bg:#151310;--ink:#ead9b8;--muted:#a3927a;--accent:#c99a3c;--accent2:#7b6a52;--paper:#1d1a15;--paper-ink:#ead9b8;--line:rgba(201,154,60,.12);
+  --display:"Crimson Pro",serif;--display-weight:300;--display-style:italic;--body:"Crimson Pro",serif;--ink-font:"Crimson Pro",serif;--ink-size:20px;--rare:#c99a3c55;
+  --hero-overlay:radial-gradient(90% 60% at 50% 35%,transparent 30%,#151310 80%)}
+[data-theme="redon"] .hero-art img{filter:grayscale(.3) contrast(1.1);object-position:50% 30%}
+[data-theme="redon"] .hero-deco{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+
+/* ===== 23 Seurat ===== */
+[data-theme="seurat"]{--bg:#efe9d0;--ink:#28372a;--muted:#6a7663;--accent:#df6236;--accent2:#3d77b0;--paper:#fbf8ea;--paper-ink:#28372a;--line:rgba(40,55,42,.1);
+  --display:"DM Serif Display",serif;--body:"DM Sans",sans-serif;--ink-font:"DM Sans",sans-serif;--ink-size:17px;--rare:#3d77b040;--radius:14px}
+[data-theme="seurat"] .hero-art{border-radius:16px;overflow:hidden}
+[data-theme="seurat"] .hero-deco{background-image:radial-gradient(#df6236 1.4px,transparent 1.8px),radial-gradient(#3d77b0 1.4px,transparent 1.8px);background-size:14px 14px,14px 14px;background-position:0 0,7px 7px;opacity:.28;mask-image:linear-gradient(180deg,transparent 55%,#000)}
+[data-theme="seurat"] .page{background-image:radial-gradient(rgba(61,119,176,.14) 1px,transparent 1.5px);background-size:9px 9px}
+
+/* ===== 24 Van Gogh bedroom ===== */
+[data-theme="vangogh"]{--bg:#3a59a3;--ink:#f8e9a7;--muted:#c9d3f0;--accent:#f1a92b;--accent2:#e05a3d;--paper:#f7eec9;--paper-ink:#283a72;--line:rgba(40,58,114,.12);
+  --display:"Caveat Brush",cursive;--body:"Patrick Hand",cursive;--ink-font:"Patrick Hand",cursive;--ink-size:20px;--rare:#f1a92b66;--title:#ffd76a;
+  --hero-overlay:linear-gradient(180deg,rgba(58,89,163,0) 42%,rgba(58,89,163,.88) 72%,#3a59a3)}
+[data-theme="vangogh"] .hero-title{font-size:clamp(44px,13vw,72px);transform:rotate(-2deg)}
