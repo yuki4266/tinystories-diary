@@ -115,7 +115,7 @@ GOOD = [
     dict(row=2887, id='airplane', title='Dan and the Rainbow Airplane', theme='delaunay',
          art=('delaunay.jpg', 'Robert Delaunay', 'Homage to Blériot', '1914', 'Wikimedia Commons')),
     dict(row=2951, id='prune', title='Tom Finds a Sweet Prune', theme='coorte',
-         art=('coorte.jpg', 'Adriaen Coorte', 'Still Life with Asparagus', '1697', 'Rijksmuseum · Wikimedia Commons')),
+         art=('coorte.jpg', 'Adriaen Coorte', 'Still Life with Five Apricots', '1704', 'Mauritshuis, The Hague · Wikimedia Commons')),
     dict(row=3950, id='jenny-helps', title='Jenny Helps Grandma Cook', theme='chardin',
          art=('chardin.jpg', 'Jean Siméon Chardin', 'The Kitchen Maid', '1738', 'National Gallery of Art · Wikimedia Commons')),
     dict(row=3832, id='pumpkin-talks', title='The Pumpkin Who Finally Had Someone to Talk To', theme='burpee',
