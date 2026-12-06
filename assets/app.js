@@ -706,6 +706,7 @@
     });
     $('#view-story').hidden = v !== 'story';
     $('#view-explain').hidden = v !== 'explain';
+    document.body.classList.toggle('in-explain', v === 'explain'); // the explainer ends with its own 'Read a story' button
     $('#hud').classList.remove('on');
     if (v !== 'story') pause();
     syncBar();

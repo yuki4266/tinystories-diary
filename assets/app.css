@@ -293,3 +293,4 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){
   .dtk.fresh{animation:none}
 }
+.in-explain .die.fab{opacity:0;visibility:hidden;pointer-events:none}

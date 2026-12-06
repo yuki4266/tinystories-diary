@@ -6,12 +6,14 @@
 #explainRoot{position:relative;z-index:1}
 .x-sec{padding:64px 20px;position:relative;max-width:680px;margin:0 auto}
 .x-k{position:relative;z-index:2;font:700 11px/1 "Space Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--riso-pink);margin:0 0 8px}
-.x-h{font:400 clamp(40px,12vw,76px)/.92 "Anton",sans-serif;text-transform:uppercase;margin:0;color:var(--riso-ink);letter-spacing:.005em}
+.x-h{font:400 clamp(36px,10.5vw,68px)/.94 "Anton",sans-serif;text-transform:uppercase;margin:0;color:var(--riso-ink);letter-spacing:.005em}
 .x-h .pk{color:var(--riso-pink)} .x-h .tl{color:var(--riso-teal)} .x-h .bl{color:var(--riso-blue)}
 .mis{text-shadow:3px 2px 0 rgba(232,71,155,.55)}
 .x-p{font-size:16.5px;line-height:1.55;margin:14px 0 0;color:#2c376b}
 .x-p b{background:linear-gradient(transparent 58%,var(--riso-yellow) 58%);font-weight:800}
-.x-note{font:11.5px/1.45 "Space Mono",monospace;color:var(--muted);margin-top:12px}
+.x-p strong{font-weight:800;color:var(--riso-ink)}
+.x-note{font:13.5px/1.5 "Inter",system-ui,sans-serif;color:var(--muted);margin:12px 0 0}
+.x-note b{color:var(--riso-ink)}
 .x-card{margin-top:20px;background:#fbf6ea;border:2px solid var(--riso-ink);border-radius:16px;padding:16px;box-shadow:5px 5px 0 var(--riso-ink)}
 .x-btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--riso-ink);background:var(--riso-yellow);color:var(--riso-ink);border-radius:999px;padding:10px 16px;
   font:700 12.5px/1 "Space Mono",monospace;text-transform:uppercase;letter-spacing:.05em;box-shadow:3px 3px 0 var(--riso-ink);transition:transform .15s,box-shadow .15s}
@@ -59,9 +61,11 @@
 .nt-ctrl input{width:100%;accent-color:var(--riso-pink)}
 
 /* step 3 vocabulary */
-.vocab-wrap{position:relative;margin-top:18px;border:2px solid var(--riso-ink);border-radius:14px;overflow:hidden;background:#fff}
-.vocab-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
-.vocab-legend{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font:700 12px "Space Mono",monospace}
+.vocab-wrap{position:relative;margin-top:18px;border:2px solid var(--riso-ink);border-radius:16px;overflow:hidden;background:#fbf6ea;padding:12px;box-shadow:5px 5px 0 var(--riso-ink)}
+.vocab-wrap canvas{display:block;width:100%}
+.vocab-legend{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font:700 12px "Space Mono",monospace}
+.vocab-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 0;vertical-align:0}
+.vocab-legend i.kp{background:var(--riso-pink)} .vocab-legend i.rr{background:var(--riso-blue);margin-left:12px}
 .big-num{font:400 clamp(54px,17vw,110px)/.9 "Anton",sans-serif;color:var(--riso-pink);letter-spacing:.01em}
 .big-num.tl{color:var(--riso-teal)} .big-num.bl{color:var(--riso-blue)}
 .books{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:16px}
@@ -93,22 +97,20 @@
 .res-axis span{position:absolute;transform:translateX(-50%)}
 
 /* step 6 receipt */
-.receipt{margin:20px auto 0;width:min(100%,340px);background:#fff;padding:18px 18px 26px;font:13px/1.6 "Space Mono",monospace;color:#222;position:relative;
-  box-shadow:0 18px 30px -18px rgba(0,0,0,.4);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.receipt{margin:20px 0 0;background:#fbf6ea;border:2px solid var(--riso-ink);border-radius:16px;box-shadow:5px 5px 0 var(--riso-ink);padding:18px 18px 16px;font:13px/1.6 "Space Mono",monospace;color:var(--riso-ink)}
 .receipt h4{margin:0 0 6px;text-align:center;font:400 22px/1 "Anton",sans-serif;letter-spacing:.06em}
-.receipt .ln{display:flex;justify-content:space-between;border-bottom:1px dashed #ccc;padding:3px 0}
-.receipt .ln.tot{border-bottom:0;border-top:2px solid #222;font-weight:700;margin-top:6px;padding-top:6px}
+.receipt .ln{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(29,42,91,.25);padding:4px 0}
+.receipt .ln.tot{border-bottom:0;border-top:2px solid var(--riso-ink);font-weight:700;margin-top:6px;padding-top:6px}
 .receipt .hl{color:var(--riso-pink);font-weight:700}
 .tokrow{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;margin:12px 0}
 .tokrow i{aspect-ratio:1;background:#cfd3e6;border-radius:1px}
 .tokrow i.r{background:var(--riso-pink)}
-.donut{display:block;margin:18px auto 0;width:min(70vw,260px);height:auto}
-.donut text{font-family:"Anton",sans-serif}
 
 /* step 7 retention */
 .ret{margin-top:16px}
 .ret svg{width:100%;height:auto;overflow:visible}
 .ret .lbl{font:700 12px "Space Mono",monospace}
+.ret .lbl.sm{font-size:10.5px;letter-spacing:.02em}
 
 /* step 8 deep wide */
 .dw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
@@ -134,9 +136,11 @@
 .funnel b{display:block;font:400 54px/1 "Anton",sans-serif;color:var(--riso-blue)}
 .funnel div:nth-child(2) b{color:var(--riso-teal)} .funnel div:nth-child(3) b{color:var(--riso-pink)}
 .funnel .col{height:0;border-radius:8px 8px 0 0;background:currentColor;margin-top:6px}
-.judges{display:flex;gap:12px;margin-top:16px}
-.judge{flex:1;border:2px solid var(--riso-ink);border-radius:14px;padding:12px;background:#fff;text-align:center;font:700 12px "Space Mono",monospace}
-.judge .face{font-size:34px;display:block;margin-bottom:4px}
+.judges{display:flex;align-items:center;gap:10px;margin-top:18px}
+.judge{flex:1;display:flex;align-items:center;gap:10px;border:2px solid var(--riso-ink);border-radius:14px;padding:10px 12px;background:#fbf6ea;font:700 12px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.06em;box-shadow:3px 3px 0 var(--riso-ink)}
+.judge .face{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--riso-blue);color:#fff;font:400 19px/1 "Anton",sans-serif;letter-spacing:0}
+.judge .face.b{background:var(--riso-teal)}
+.judge-and{font:400 22px/1 "Anton",sans-serif;color:var(--riso-pink)}
 
 /* takeaways */
 .so{display:grid;gap:12px;margin-top:18px}
@@ -145,7 +149,7 @@
 .so-card b{display:block;font:400 28px/1 "Anton",sans-serif;text-transform:uppercase;margin-top:6px}
 .so-card:nth-child(1){background:var(--riso-blue)} .so-card:nth-child(2){background:var(--riso-pink)}
 .so-card:nth-child(3){background:var(--riso-teal)} .so-card:nth-child(4){background:var(--riso-orange)}
-.team{margin-top:40px;font:13px/1.6 "Space Mono",monospace;color:var(--muted)}
+.team{margin-top:40px;font:13.5px/1.6 "Inter",system-ui,sans-serif;color:var(--muted)}
 .team b{color:var(--riso-ink)}
 .team a{color:var(--riso-pink)}
 .x-end{text-align:center;padding-bottom:130px}

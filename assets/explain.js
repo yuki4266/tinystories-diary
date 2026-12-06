@@ -26,7 +26,7 @@
   const HTML = `
   <section class="x-sec x-hero" id="x-hero">
     <div class="dotball a"></div><div class="dotball b"></div><div class="dotball c"></div>
-    <p class="x-k">ECE 661 · Group 7 · the 60-second version</p>
+    <p class="x-k">ECE 661 · Group 7</p>
     <h1 class="x-h mis"><span>How does</span><span class="pk">a tiny</span><span>model</span><span class="tl">write?</span></h1>
     <p class="x-p">Our models are about <b>20 million</b> numbers trained on children’s stories. Here is how they write, and what we found when we tried to make their job easier.</p>
     <div class="x-scroll"><i></i>scroll</div>
@@ -35,7 +35,7 @@
   <section class="x-sec" id="x-tok">
     <p class="x-k">Step 1</p>
     <h2 class="x-h">Words become <span class="pk">tokens</span></h2>
-    <p class="x-p">A model can’t read letters. Text is chopped into common pieces called <b>tokens</b>, and each piece is swapped for its ID number. The vocabulary has <b>50,257</b> of them.</p>
+    <p class="x-p">A model can’t read letters. Text is chopped into common pieces called <b>tokens</b>, and each piece is swapped for its ID number. The vocabulary has <strong>50,257</strong> of them.</p>
     <div class="x-card">
       <div class="x-seg" id="tkSeg">${SENTENCES.map((s, i) => `<button data-i="${i}" class="${i ? '' : 'on'}">${s.label}</button>`).join('')}</div>
       <div class="tk-sentence" id="tkOut"></div>
@@ -52,7 +52,7 @@
       <div class="nt-bars" id="ntBars"></div>
       <div class="nt-ctrl">
         <label>Temperature <span id="ntT">1.0</span><input type="range" id="ntTemp" min="0.2" max="2" step="0.1" value="1"></label>
-        <button class="x-btn pk" id="ntRoll" type="button">🎲 Roll a token</button>
+        <button class="x-btn pk" id="ntRoll" type="button">Roll a token</button>
       </div>
       <p class="x-note">Low temperature: the top choice almost always wins (safe, repetitive). High: long shots get a chance (creative, chaotic). Our stories used 1.0. Numbers here are illustrative.</p>
     </div>
@@ -62,8 +62,9 @@
     <p class="x-k">Our question</p>
     <h2 class="x-h">What if we keep <span class="pk">only common</span> words?</h2>
     <p class="x-p">TinyStories works because the words are simple. So we pushed further: keep a story <b>only if every token is among the 5,598 most frequent</b>. Fewer words to learn: easier job?</p>
-    <div class="vocab-wrap"><canvas id="vocab" width="251" height="201" aria-label="50,257 tokens; 5,598 kept"></canvas></div>
-    <div class="vocab-legend"><span>each dot = 1 token, most common first</span><span id="vocabCount">50,257</span></div>
+    <div class="vocab-wrap"><canvas id="vocab" aria-label="50,257 tokens; 5,598 kept"></canvas></div>
+    <div class="vocab-legend"><span><i class="kp"></i>top 5,598 <i class="rr"></i>the rest</span><span id="vocabCount">50,257</span></div>
+    <p class="x-note">Each dot is 100 tokens, most common first. Scroll to apply the filter.</p>
     <div class="x-card" style="margin-top:22px">
       <div class="big-num" id="keepNum">2.09M</div>
       <p class="x-p" style="margin-top:4px">stories → <b>1.06M survive the filter</b>. About half the library is gone.</p>
@@ -74,7 +75,7 @@
   <section class="x-sec" id="x-fair">
     <p class="x-k">Fair fight</p>
     <h2 class="x-h">Three diets, <span class="tl">same</span> budget</h2>
-    <p class="x-p">The filtered set is also <b>smaller</b>, so any loss could just be “less data”. We added a control: a <b>random</b> subset of the same size. Every model sees <b>1B training tokens</b> (5 seeds each, 65 runs in total).</p>
+    <p class="x-p">The filtered set is also <strong>smaller</strong>, so any loss could just be “less data”. We added a control: a <b>random</b> subset of the same size. Every model sees <strong>1B training tokens</strong> (5 seeds each, 65 runs in total).</p>
     <div class="sets">
       <div class="set full"><span class="tag">461M</span><h3>Full data</h3><p>every story</p><div class="meter"><i data-w="100"></i></div></div>
       <div class="set topk"><span class="tag">210M</span><h3>Top-K only</h3><p>only common-word stories</p><div class="meter"><i data-w="45.5"></i></div></div>
@@ -83,10 +84,10 @@
   </section>
 
   <section class="x-sec" id="x-res">
-    <p class="x-k">Result 1 · grading on 21,990 unseen stories</p>
+    <p class="x-k">Result 1 · 21,990 unseen stories</p>
     <h2 class="x-h">Filtering <span class="pk">costs</span> coverage</h2>
     <div class="big-num" id="resNum">+0.000</div>
-    <p class="x-p" style="margin-top:4px"><b>nats per token worse</b> than the same-size random set (5 seeds, ±0.004). A nat measures surprise: how unexpected the real next token was to the model. <b>Lower is better.</b></p>
+    <p class="x-p" style="margin-top:4px"><b>nats per token worse</b> than the same-size random set (5 seeds, ±0.004). A nat measures surprise: how unexpected the real next token was to the model. <strong>Lower is better.</strong></p>
     <div class="x-card">
       <div class="res-chart" id="resChart"></div>
       <p class="x-note">Shaded band = ±0.03, our “no practical difference” zone. On easy common-word text the filtered model is just as good. On text that contains a rare word it falls apart.</p>
@@ -106,11 +107,6 @@
       <div class="ln tot"><span>extra loss</span><span>+0.248</span></div>
       <div style="text-align:center;font-size:10.5px;margin-top:10px">an accounting, not a causal claim</div>
     </div>
-    <svg class="donut" viewBox="0 0 200 200" id="donut" aria-label="64 percent of the penalty from 1.1 percent of tokens">
-      <circle cx="100" cy="100" r="70" fill="none" stroke="#127a73" stroke-width="38"/>
-      <circle id="donutArc" cx="100" cy="100" r="70" fill="none" stroke="#e8479b" stroke-width="38" stroke-dasharray="439.8" stroke-dashoffset="439.8" transform="rotate(-90 100 100)"/>
-      <text x="100" y="112" text-anchor="middle" font-size="40" fill="#1d2a5b" id="donutTxt">0%</text>
-    </svg>
   </section>
 
   <section class="x-sec" id="x-ret">
@@ -119,7 +115,7 @@
     <p class="x-p">A gentler filter keeps more stories. Slide it: the penalty shrinks, but it only becomes negligible at 90% kept, and <b>no cutoff ever made the model better</b>.</p>
     <div class="x-card ret">
       <div class="x-seg" id="retSeg"><button data-i="0" class="on">50% kept</button><button data-i="1">75% kept</button><button data-i="2">90% kept</button></div>
-      <svg viewBox="0 0 320 170" id="retSvg"></svg>
+      <svg viewBox="0 0 320 214" id="retSvg"></svg>
     </div>
   </section>
 
@@ -139,7 +135,8 @@
     <p class="x-k">Result 3 · who grades a story?</p>
     <h2 class="x-h">Where you <span class="pk">stop</span> changes the grade</h2>
     <p class="x-p">Two LLM judges grade each story (grammar, creativity, consistency, plot). For the paper’s test prompts, it matters <b>how much</b> of the model’s answer they get to read.</p>
-    <div class="judges"><div class="judge"><span class="face">🧐</span>Judge A</div><div class="judge"><span class="face">🤓</span>Judge B</div><div class="judge"><span class="face">⚖️</span>Tie-break if they differ by &gt;2</div></div>
+    <div class="judges"><div class="judge"><span class="face">A</span>LLM judge</div><span class="judge-and">+</span><div class="judge"><span class="face b">B</span>LLM judge</div></div>
+    <p class="x-note">A third judge breaks the tie when the two differ by more than 2 points.</p>
     <div class="moon">
       <div class="q"><span class="tag">cut short · success</span><br>“…sometimes it was <b>small and thin.</b>”</div>
       <div class="q bad"><span class="tag">full output · partial</span><br>“…small and thin. … <b>The moon was not round like the moon.</b>”</div>
@@ -161,7 +158,7 @@
       <div class="so-card"><small>Evaluation</small><b>Where you stop changes the grade</b></div>
       <div class="so-card"><small>Reproduction</small><b>No tested model is consistently coherent</b></div>
     </div>
-    <button class="x-btn pk" id="xRoll" type="button" style="margin-top:34px">🎲 Read a story</button>
+    <button class="x-btn pk" id="xRoll" type="button" style="margin-top:34px">Read a story →</button>
     <p class="team"><b>Jackel Li · Ruxin Xue · Yuhang Sun</b><br>ECE 661 Final Project · Duke Pratt School of Engineering<br>
       Based on Eldan &amp; Li (2023), TinyStories.<br><a href="https://github.com/mofan552/ece661-tinystories">github.com/mofan552/ece661-tinystories</a></p>
   </section>`;
@@ -213,7 +210,7 @@
     }
     $('#ntTemp').addEventListener('input', drawNext);
     $('#ntRoll').addEventListener('click', () => {
-      if (step >= TREE.length) { step = 0; words = []; drawNext(); $('#ntRoll').textContent = '🎲 Roll a token'; return; }
+      if (step >= TREE.length) { step = 0; words = []; drawNext(); $('#ntRoll').textContent = 'Roll a token'; return; }
       const p = drawNext();
       let r = Math.random(), k = 0;
       while (k < p.length - 1 && (r -= p[k]) > 0) k++;
@@ -237,20 +234,22 @@
     drawNext();
 
     /* step 3: vocabulary canvas + books */
-    const cv = $('#vocab'), ctx = cv.getContext('2d'), N = 50257, K = 5598;
-    const img = ctx.createImageData(cv.width, cv.height);
+    // one dot per 100 tokens, so the dots stay visible on a phone; the rare end greys out first
+    const cv = $('#vocab'), ctx = cv.getContext('2d'), N = 50257, K = 5598, PER = 100;
+    const DOTS = Math.ceil(N / PER), COLS = 24, ROWS = Math.ceil(DOTS / COLS);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const cw = cv.clientWidth || 315, gap = cw / COLS, ch = gap * ROWS;
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.height = ch + 'px';
+    ctx.scale(dpr, dpr);
     function paintVocab(p) {
-      const d = img.data;
-      for (let i = 0; i < cv.width * cv.height; i++) {
-        const o = i * 4;
-        if (i >= N) { d[o] = d[o + 1] = d[o + 2] = 255; d[o + 3] = 255; continue; }
-        const keep = i < K;
-        const pink = [232, 71, 155], blue = [47, 90, 168], gray = [226, 222, 212];
-        const c = keep ? pink : blue.map((v, j) => Math.round(v + (gray[j] - v) * p));
-        d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
+      const allowed = Math.round(N - (N - K) * p);
+      ctx.clearRect(0, 0, cw, ch);
+      for (let i = 0; i < DOTS; i++) {
+        const t = i * PER;
+        ctx.fillStyle = t < K ? '#e8479b' : t < allowed ? '#2f5aa8' : '#dcd6c8';
+        ctx.beginPath(); ctx.arc((i % COLS + 0.5) * gap, (Math.floor(i / COLS) + 0.5) * gap, gap * 0.33, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.putImageData(img, 0, 0);
-      $('#vocabCount').textContent = Math.round(N - (N - K) * p).toLocaleString() + ' allowed';
+      $('#vocabCount').textContent = allowed.toLocaleString() + ' allowed';
     }
     paintVocab(0);
     ScrollTrigger.create({ trigger: '.vocab-wrap', start: 'top 75%', end: 'bottom 35%', scrub: true, onUpdate: (st) => paintVocab(st.progress) });
@@ -283,28 +282,24 @@
     const rn = { v: 0 };
     gsap.to(rn, { v: 0.127, ease: 'none', scrollTrigger: { trigger: '#resNum', start: 'top 90%', end: 'top 45%', scrub: 0.5 }, onUpdate: () => { $('#resNum').textContent = '+' + rn.v.toFixed(3); } });
 
-    /* bill: receipt prints, donut fills */
+    /* bill: the receipt slides in, line by line */
     $('#tokrow').innerHTML = Array.from({ length: 90 }, (_, i) => `<i class="${i === 61 ? 'r' : ''}"></i>`).join('');
-    gsap.fromTo('#receipt', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', ease: 'none', scrollTrigger: { trigger: '#receipt', start: 'top 85%', end: 'bottom 70%', scrub: true } });
-    const dn = { v: 0 };
-    gsap.to(dn, {
-      v: 64, ease: 'none', scrollTrigger: { trigger: '#donut', start: 'top 85%', end: 'bottom 70%', scrub: true },
-      onUpdate: () => { $('#donutArc').setAttribute('stroke-dashoffset', 439.8 * (1 - dn.v / 100)); $('#donutTxt').textContent = Math.round(dn.v) + '%'; },
-    });
+    gsap.from('#receipt', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '#receipt', start: 'top 85%' } });
+    gsap.from('#receipt .ln', { x: -16, opacity: 0, stagger: 0.12, duration: 0.5, delay: 0.3, ease: 'power2.out', scrollTrigger: { trigger: '#receipt', start: 'top 85%' } });
 
     /* retention */
     const RET = [[50, 0.127], [75, 0.037], [90, 0.008]];
-    const rx = (k) => 30 + ((k - 45) / 50) * 270, ry = (v) => 140 - ((v + 0.04) / 0.18) * 125;
+    const rx = (k) => 34 + ((k - 45) / 50) * 262, ry = (v) => 168 - ((v + 0.04) / 0.18) * 140;
     function drawRet(i) {
       const pts = RET.map(([k, v]) => `${rx(k)},${ry(v)}`).join(' ');
       $('#retSvg').innerHTML = `
         <rect x="20" y="${ry(0.03)}" width="290" height="${ry(-0.03) - ry(0.03)}" fill="rgba(18,122,115,.16)"/>
         <line x1="20" x2="310" y1="${ry(0)}" y2="${ry(0)}" stroke="#1d2a5b" stroke-dasharray="3 3"/>
-        <text x="306" y="${ry(0.03) - 4}" text-anchor="end" class="lbl" fill="#127a73">±0.03 no real difference</text>
+        <text x="24" y="${ry(-0.03) - 5}" class="lbl sm" fill="#127a73">±0.03 · no real difference</text>
         <polyline points="${pts}" fill="none" stroke="#2f5aa8" stroke-width="3"/>
         ${RET.map(([k, v], j) => `<circle cx="${rx(k)}" cy="${ry(v)}" r="${j === i ? 11 : 6}" fill="${j === i ? '#e8479b' : '#2f5aa8'}" stroke="#fbf6ea" stroke-width="3"/>
           <text x="${rx(k)}" y="${ry(v) - 16}" text-anchor="middle" class="lbl" fill="${j === i ? '#e8479b' : '#1d2a5b'}">+${v.toFixed(3)}</text>
-          <text x="${rx(k)}" y="164" text-anchor="middle" class="lbl" fill="#56608a">${k}% kept</text>`).join('')}`;
+          <text x="${rx(k)}" y="206" text-anchor="middle" class="lbl" fill="#56608a">${k}% kept</text>`).join('')}`;
       gsap.from('#retSvg circle:nth-of-type(' + (i + 1) + ')', { scale: 0, transformOrigin: 'center', duration: 0.5, ease: 'back.out(3)' });
     }
     $$('#retSeg button').forEach((b) => b.addEventListener('click', () => { $$('#retSeg button').forEach((x) => x.classList.toggle('on', x === b)); drawRet(+b.dataset.i); }));
