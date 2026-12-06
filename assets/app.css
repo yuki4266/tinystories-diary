@@ -246,24 +246,34 @@ html,body{overflow-x:clip}
 .die.fab.busy{pointer-events:none}
 
 /* ---------- the casino table transition ---------- */
-.table{position:fixed;inset:0;z-index:80;visibility:hidden;overflow:hidden;color:#e9dcb8;
+.table{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:80;visibility:hidden;overflow:hidden;color:#e9dcb8;--gold:#d3ad62;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 80% at 50% 42%,#1e6a49 0,#124d34 45%,#0a2e1f 100%)}
-.table::before,.table::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(214,177,104,.75)}
-.table::before{inset:14px;border-width:2px;border-radius:4px;box-shadow:inset 0 0 0 5px rgba(0,0,0,0),inset 0 0 0 6px rgba(214,177,104,.45)}
-.table::after{inset:26px;border-radius:2px;border-color:rgba(214,177,104,.3)}
-.table .rosette{position:absolute;left:50%;top:40%;width:min(118vw,620px);transform:translate(-50%,-50%);opacity:.5}
-.tbl-result{position:absolute;left:0;right:0;top:24%;text-align:center;opacity:0}
-.tbl-no{display:block;font:500 clamp(54px,17vw,92px)/1 "Bodoni Moda",Didot,serif;letter-spacing:-.01em;
-  background:linear-gradient(170deg,#fbeab4 10%,#d6b064 45%,#8f6c2f 62%,#efd38c 85%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
-.tbl-no small{font-size:.36em;font-style:italic;margin-right:.08em;vertical-align:.95em}
-.tbl-tag{display:inline-block;margin-top:10px;padding-top:9px;border-top:1px solid rgba(214,177,104,.6);font:500 11px/1 "Bodoni Moda",serif;letter-spacing:.32em;text-transform:uppercase;color:#e9dcb8}
-.cd{position:absolute;left:0;top:0;--s:64px;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);will-change:transform}
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(90% 60% at 50% 40%,#1d6a48 0,#135037 48%,#0a2f20 100%)}
+/* gold frame sized to the visible screen (dvh), so the in-app browser toolbar never cuts it */
+.tbl-frame{position:absolute;left:12px;right:12px;top:12px;height:calc(100vh - 24px);height:calc(100dvh - 24px);pointer-events:none;
+  border:1.5px solid color-mix(in srgb,var(--gold) 85%,transparent);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25),inset 0 0 40px rgba(0,0,0,.25)}
+.tbl-frame::before{content:"";position:absolute;inset:6px;border:.75px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.tbl-frame i{position:absolute;width:30px;height:30px;color:var(--gold);opacity:.9}
+.tbl-frame i svg{display:block;width:100%;height:100%}
+.tbl-frame .c0{left:10px;top:10px}.tbl-frame .c1{right:10px;top:10px;transform:scaleX(-1)}
+.tbl-frame .c2{left:10px;bottom:10px;transform:scaleY(-1)}.tbl-frame .c3{right:10px;bottom:10px;transform:scale(-1)}
+.table .rosette{position:absolute;left:50%;top:40%;top:40dvh;width:min(86vw,460px);transform:translate(-50%,-50%);overflow:visible}
+.tbl-result{position:absolute;left:0;right:0;top:40%;top:40dvh;text-align:center;opacity:0}
+.tbl-no{display:block;font:500 clamp(58px,19vw,96px)/.9 "Bodoni Moda",Didot,serif;letter-spacing:-.02em;font-variant-numeric:lining-nums;
+  background:linear-gradient(172deg,#fff1c4 8%,#e2bd70 40%,#9b7533 58%,#f3d891 80%,#b48d45);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.45))}
+.tbl-no small{font-size:.32em;font-style:italic;margin-right:.1em;vertical-align:1.25em;letter-spacing:0}
+.tbl-tag{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font:500 9.5px/1 "Bodoni Moda",serif;letter-spacing:.26em;text-transform:uppercase;color:#eadfbf;padding-left:.26em}
+.tbl-tag::before,.tbl-tag::after{content:"";width:10px;height:1px;background:var(--gold)}
+.cd{position:absolute;left:0;top:0;--s:70px;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);will-change:transform}
 .cd-lift{display:block;will-change:transform}
-.cd-shadow{position:absolute;left:8%;right:8%;bottom:-14%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(2px)}
-.cd .cube i{box-shadow:inset 0 0 0 1px rgba(255,186,186,.55),inset 0 0 calc(var(--s)*.24) rgba(90,0,12,.55),0 0 1px rgba(0,0,0,.4)}
+.cd .tilt{perspective:420px}
+/* a fixed three-quarter view, so the dice read as cubes and not flat squares when they settle */
+.cd-rest{display:block;transform-style:preserve-3d;transform:rotateX(-30deg) rotateY(-34deg)}
+.cd-shadow{position:absolute;left:-6%;right:-14%;bottom:-26%;height:42%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(10,0,2,.6),rgba(70,0,10,.28) 55%,transparent);filter:blur(3px);transform:skewX(-18deg)}
+.cd .cube i{box-shadow:inset 0 0 0 1px rgba(255,190,190,.6),inset 1px 1px 0 1px rgba(255,220,220,.18),inset 0 0 calc(var(--s)*.26) rgba(80,0,10,.6)}
 
 /* ---------- loading ---------- */
 .is-loading #view-story{opacity:0}

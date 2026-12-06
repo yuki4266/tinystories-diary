@@ -597,19 +597,26 @@
   (function rosette() {
     const svg = $('#rosette');
     if (!svg) return;
-    let h = '<g fill="none" stroke="#d6b168" stroke-width="1">';
-    [190, 178, 120, 112, 52].forEach((r, i) => { h += `<circle r="${r}" stroke-width="${i === 0 ? 2 : 0.8}"/>`; });
-    for (let i = 0; i < 37; i++) {
-      const a = (i / 37) * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a);
-      h += `<line x1="${(120 * c).toFixed(1)}" y1="${(120 * sn).toFixed(1)}" x2="${(178 * c).toFixed(1)}" y2="${(178 * sn).toFixed(1)}"/>`;
+    const f = (n) => n.toFixed(2);
+    let h = '<defs><radialGradient id="med" r="0.7"><stop offset="0" stop-color="#1f6d4a"/><stop offset="1" stop-color="#0f4430"/></radialGradient></defs>';
+    h += '<g fill="none" stroke="#d3ad62">';
+    h += '<circle r="196" stroke-width="1.6" opacity=".9"/><circle r="190" stroke-width=".6" opacity=".6"/>';
+    h += '<circle r="176" stroke-width=".8" opacity=".75"/><circle r="134" stroke-width=".8" opacity=".75"/>';
+    for (let i = 0; i < 37; i++) {   /* 37 pockets, like a single-zero wheel */
+      const a = (i / 37) * Math.PI * 2 - Math.PI / 2, c = Math.cos(a), sn = Math.sin(a);
+      h += `<line x1="${f(134 * c)}" y1="${f(134 * sn)}" x2="${f(176 * c)}" y2="${f(176 * sn)}" stroke-width=".7" opacity=".7"/>`;
       const b = a + Math.PI / 37;
-      h += `<circle cx="${(184 * Math.cos(b)).toFixed(1)}" cy="${(184 * Math.sin(b)).toFixed(1)}" r="1.6" fill="#d6b168" stroke="none"/>`;
+      h += `<circle cx="${f(183 * Math.cos(b))}" cy="${f(183 * Math.sin(b))}" r="1.3" fill="#d3ad62" stroke="none" opacity=".8"/>`;
     }
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      h += `<path d="M0 0 L${(16 * Math.cos(a + 0.5)).toFixed(1)} ${(16 * Math.sin(a + 0.5)).toFixed(1)} L${(108 * Math.cos(a)).toFixed(1)} ${(108 * Math.sin(a)).toFixed(1)} L${(16 * Math.cos(a - 0.5)).toFixed(1)} ${(16 * Math.sin(a - 0.5)).toFixed(1)}Z"/>`;
+    for (let i = 0; i < 4; i++) {   /* small diamonds at the cardinal points */
+      const a = (i / 4) * Math.PI * 2 - Math.PI / 2, x = 155 * Math.cos(a), y = 155 * Math.sin(a);
+      h += `<rect x="${f(x - 4)}" y="${f(y - 4)}" width="8" height="8" transform="rotate(45 ${f(x)} ${f(y)})" fill="#d3ad62" stroke="none"/>`;
     }
-    svg.innerHTML = h + '</g>';
+    h += '</g>';
+    /* the centre medallion: plain felt so the dealt number reads cleanly */
+    h += '<circle r="122" fill="url(#med)"/><circle r="122" fill="none" stroke="#d3ad62" stroke-width="1.6"/><circle r="115" fill="none" stroke="#d3ad62" stroke-width=".6" opacity=".7"/>';
+    for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2; h += `<circle cx="${f(108 * Math.cos(a))}" cy="${f(108 * Math.sin(a))}" r=".9" fill="#d3ad62" opacity=".55"/>`; }
+    svg.innerHTML = h;
   })();
 
   /* rotation that brings each face to the front (see the .f1-.f6 transforms in app.css) */
@@ -630,7 +637,7 @@
     prefetchNext();
 
     gsap.to(fromEl.querySelectorAll('.cube'), { rotationX: '+=360', rotationY: '+=270', duration: 0.6, ease: 'power2.out' });
-    gsap.set('#tblResult', { opacity: 0 });
+    gsap.set('#tblResult', { opacity: 0, yPercent: -50 });
     gsap.set('.cd', { opacity: 0 });
     gsap.set(table, { visibility: 'visible', yPercent: 100 });
     await gsap.to(table, { yPercent: 0, duration: reduce ? 0.2 : 0.55, ease: 'power3.inOut' });
@@ -644,7 +651,7 @@
 
     if (!reduce) {
       const tl = gsap.timeline();
-      const lands = [[W * 0.36, H * 0.66], [W * 0.63, H * 0.7]];
+      const lands = [[W * 0.36, H * 0.77], [W * 0.64, H * 0.8]];
       ['#cd1', '#cd2'].forEach((sel, i) => {
         const el = $(sel), lift = el.querySelector('.cd-lift'), cube = el.querySelector('.cube'), sh = el.querySelector('.cd-shadow');
         const face = 1 + Math.floor(Math.random() * 6), [fx, fy] = FACE_ROT[face];
