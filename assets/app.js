@@ -282,15 +282,20 @@
   }
 
   /* ---------- the finger: an obstacle the lines flow around ---------- */
-  const ob = { x: -999, y: -999, r: 0, cx: 0, cy: 0, tr: 0, has: false };
+  /* the obstacle is the story's little object; on touch it floats just above the fingertip so it stays visible */
+  const ob = { x: -999, y: -999, r: 0, cx: 0, cy: 0, tr: 0, dy: 0, tilt: 0, has: false };
   const R_TOUCH = () => Math.min(66, flow.clientWidth * 0.2);
-  function aim(clientX, clientY) { ob.cx = clientX; ob.cy = clientY; ob.tr = R_TOUCH(); if (!ob.has) { ob.has = true; const r = flow.getBoundingClientRect(); ob.x = clientX - r.left; ob.y = clientY - r.top; } kick(); }
+  function aim(clientX, clientY, touch) {
+    ob.cx = clientX; ob.cy = clientY; ob.tr = R_TOUCH(); ob.dy = touch ? -ob.tr * 1.1 : 0;
+    if (!ob.has) { ob.has = true; const r = flow.getBoundingClientRect(); ob.x = clientX - r.left; ob.y = clientY - r.top + ob.dy; page.classList.add('is-holding'); }
+    kick();
+  }
   function release() { ob.tr = 0; kick(); }
-  page.addEventListener('touchstart', (e) => { const t = e.touches[0]; aim(t.clientX, t.clientY); }, { passive: true });
-  page.addEventListener('touchmove', (e) => { const t = e.touches[0]; aim(t.clientX, t.clientY); }, { passive: true });
+  page.addEventListener('touchstart', (e) => { const t = e.touches[0]; aim(t.clientX, t.clientY, true); }, { passive: true });
+  page.addEventListener('touchmove', (e) => { const t = e.touches[0]; aim(t.clientX, t.clientY, true); }, { passive: true });
   page.addEventListener('touchend', release, { passive: true });
   page.addEventListener('touchcancel', release, { passive: true });
-  page.addEventListener('mousemove', (e) => { if (!matchMedia('(hover:hover)').matches) return; aim(e.clientX, e.clientY); });
+  page.addEventListener('mousemove', (e) => { if (!matchMedia('(hover:hover)').matches) return; aim(e.clientX, e.clientY, false); });
   page.addEventListener('mouseleave', release);
 
   let raf = 0;
@@ -298,14 +303,16 @@
   function tick() {
     raf = 0;
     const rect = flow.getBoundingClientRect();
-    const tx = ob.cx - rect.left, ty = ob.cy - rect.top;
+    const tx = ob.cx - rect.left, ty = ob.cy - rect.top + ob.dy;
     const k = reduce ? 1 : 0.32;
-    ob.x += (tx - ob.x) * k; ob.y += (ty - ob.y) * k;
+    const vx = (tx - ob.x) * k;
+    ob.x += vx; ob.y += (ty - ob.y) * k;
     ob.r += (ob.tr - ob.r) * (reduce ? 1 : 0.2);
-    if (ob.tr === 0 && ob.r < 0.6) { ob.r = 0; ob.has = false; }
-    blot.style.transform = `translate(${ob.x.toFixed(1)}px,${ob.y.toFixed(1)}px) scale(${(ob.r / 50).toFixed(3)})`;
+    ob.tilt += (Math.max(-22, Math.min(22, vx * 2.2)) - ob.tilt) * 0.25;  /* leans into the drag like it is being carried */
+    if (ob.tr === 0 && ob.r < 0.6) { ob.r = 0; ob.has = false; page.classList.remove('is-holding'); }
+    blot.style.transform = `translate(${ob.x.toFixed(1)}px,${ob.y.toFixed(1)}px) rotate(${ob.tilt.toFixed(1)}deg) scale(${(ob.r / 50).toFixed(3)})`;
     layout(false);
-    const moving = Math.abs(tx - ob.x) > 0.3 || Math.abs(ty - ob.y) > 0.3 || Math.abs(ob.tr - ob.r) > 0.3;
+    const moving = Math.abs(tx - ob.x) > 0.3 || Math.abs(ty - ob.y) > 0.3 || Math.abs(ob.tr - ob.r) > 0.3 || Math.abs(ob.tilt) > 0.4;
     if (moving || ob.tr > 0) raf = requestAnimationFrame(tick);
   }
   addEventListener('scroll', () => { if (ob.tr > 0) kick(); }, { passive: true });
@@ -425,6 +432,7 @@
     document.querySelector('meta[name=theme-color]').content = getComputedStyle(view).getPropertyValue('--bg').trim() || '#f1e9d8';
     document.body.style.background = getComputedStyle(view).getPropertyValue('--bg');
 
+    $('#blotImg').src = $('#peek').src = `img/obj/${s.id}.webp`;
     const img = $('#heroImg');
     img.src = s.art.src; img.alt = `${s.art.title} by ${s.art.artist}`;
     img.width = s.art.w; img.height = s.art.h;
@@ -478,13 +486,29 @@
       ['Rare words', nRare ? `<code>${nRare}</code> tokens outside the top 10,000, highlighted.` : 'None: every token is in the top 10,000.'],
     ];
     $('#steps').innerHTML = steps.map((x, i) => `<div class="step"><span class="n">${i + 1}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join('');
-    const layers = m.kind === 'ours' ? +m.arch.split(' ')[0] : null;
-    const rows = m.kind === 'ours'
-      ? [['Shape', `${m.arch} (${m.params})`], ['Trained on', `${m.data}: ${m.data_note}`], ['Budget', '1B training tokens, GPT-Neo trained from scratch'], ['Run', `seed ${m.seed} · story draw ${s.sample + 1} of 3`]]
-      : [['Model', m.name], ['Made by', 'Eldan & Li (2023)'], ['Run', `story draw ${s.sample + 1} of 3`]];
-    $('#modelCard').innerHTML = `<div class="mc-head"><span>${m.kind === 'ours' ? 'Our model' : 'Released model'}</span><span>prompt ${s.prompt_id}</span></div>`
-      + (layers ? `<div class="layers" aria-label="${layers} layers">${'<i></i>'.repeat(layers)}</div>` : '')
-      + `<dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+    $('#modelCard').innerHTML = modelCard(s);
+    $('#modelCard').className = 'model-card mc-' + (CARD[s.theme] || 'sheet');
+  }
+
+  /* model card: three looks picked per theme (specimen label, ticket stub, spec sheet) */
+  const CARD = {};
+  'merian audubon durer coorte haeckel manuscript bauer redon potter koson hokusai chardin vermeer greenaway tenniel burpee arcimboldo'.split(' ').forEach((t) => { CARD[t] = 'label'; });
+  'lautrec chatnoir mucha marc delaunay nemo pyle kandinsky seurat klimt nielsen storybook larsson rousseau'.split(' ').forEach((t) => { CARD[t] = 'ticket'; });
+  function modelCard(s) {
+    const m = s.model, maxW = 1024;
+    const slabs = Array.from({ length: m.layers }, (_, i) => `<i style="--w:${(m.width / maxW * 100).toFixed(1)}%;--i:${i}"></i>`).join('');
+    const share = Math.round(m.data_tokens / 461 * 100);
+    const name = m.kind === 'ours' ? m.nick.replace(/^\w/, (c) => c.toUpperCase()) : m.name.replace(/-[\d.]+M$/, '').replace(/-/g, ' ');
+    const no = m.kind === 'ours' ? `No. ${m.seed}` : 'Eldan & Li';
+    return `<div class="mc-top"><span class="mc-kind">${m.kind === 'ours' ? 'Our model' : 'Released model'}</span><span class="mc-no">${no}</span></div>
+      <div class="mc-name">${name}</div>
+      <div class="mc-main">
+        <div class="mc-stack" aria-label="${m.layers} layers, ${m.width} wide">${slabs}<span class="mc-dim" style="--dimw:${Math.max(18, m.width / maxW * 100).toFixed(1)}%">${m.width} wide</span></div>
+        <div class="mc-big"><b>${m.params}</b><small>parameters</small></div>
+      </div>
+      <div class="mc-grid"><div><small>layers</small><b>${m.layers}</b></div><div><small>width</small><b>${m.width}</b></div><div><small>prompt</small><b>${s.prompt_id.replace('ev_', '#')}</b></div><div><small>draw</small><b>${s.sample + 1}/3</b></div></div>
+      <div class="mc-data"><div class="mc-data-h"><small>trained on</small><b>${m.data}</b></div>
+        <div class="mc-bar"><i style="width:${share}%"></i></div><small>${m.data_tokens}M of 461M story tokens${m.kind === 'ours' ? ' · 1B seen in training' : ''}</small></div>`;
   }
 
   function renderAI(s) {
@@ -527,8 +551,10 @@
     document.querySelectorAll('.step').forEach((el, i) => {
       storyTriggers.push(gsap.from(el, { x: i % 2 ? 40 : -40, opacity: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }).scrollTrigger);
     });
-    const lay = document.querySelectorAll('.layers i');
-    if (lay.length) storyTriggers.push(gsap.from(lay, { scaleY: 0, stagger: 0.05, duration: 0.5, ease: 'back.out(3)', scrollTrigger: { trigger: '#modelCard', start: 'top 85%' } }).scrollTrigger);
+    const lay = document.querySelectorAll('.mc-stack i');
+    if (lay.length && !reduce) storyTriggers.push(gsap.from(lay, { scaleX: 0, opacity: 0, stagger: { each: 0.06, from: 'end' }, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { trigger: '#modelCard', start: 'top 85%' } }).scrollTrigger);
+    const bar = document.querySelector('.mc-bar i');
+    if (bar && !reduce) storyTriggers.push(gsap.from(bar, { width: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: bar, start: 'top 90%' } }).scrollTrigger);
     storyTriggers.push(ScrollTrigger.create({
       trigger: '#aiBars', start: 'top 80%', once: true,
       onEnter: () => document.querySelectorAll('#aiBars .bar-row').forEach((row, i) => {

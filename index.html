@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=8">
-<link rel="stylesheet" href="assets/themes.css?v=8">
-<link rel="stylesheet" href="assets/explain.css?v=8">
+<link rel="stylesheet" href="assets/app.css?v=10">
+<link rel="stylesheet" href="assets/themes.css?v=10">
+<link rel="stylesheet" href="assets/explain.css?v=10">
 </head>
 <body class="is-loading">
 
@@ -51,10 +51,11 @@
       </div>
     </div>
     <article class="page" id="page">
+      <img class="peek" id="peek" alt="" decoding="async" aria-hidden="true">
       <div class="flow" id="flow" aria-hidden="true">
         <span class="who who-human" data-block="human">✍︎ A person began</span>
         <span class="who who-model" data-block="model">✒︎ The model continued</span>
-        <i class="blot" id="blot"></i>
+        <span class="blot" id="blot" aria-hidden="true"><img id="blotImg" alt="" decoding="async"></span>
         <span class="caret" id="caret"></span>
       </div>
       <p class="sr-only" id="srText"></p>
@@ -105,10 +106,10 @@
 
 <div class="wipe" id="wipe" aria-hidden="true"><span id="wipeDie">⚀</span></div>
 
-<script src="assets/vendor/gsap.min.js?v=8"></script>
-<script src="assets/vendor/ScrollTrigger.min.js?v=8"></script>
-<script src="assets/vendor/lenis.min.js?v=8"></script>
-<script src="assets/app.js?v=8"></script>
-<script src="assets/explain.js?v=8"></script>
+<script src="assets/vendor/gsap.min.js?v=10"></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=10"></script>
+<script src="assets/vendor/lenis.min.js?v=10"></script>
+<script src="assets/app.js?v=10"></script>
+<script src="assets/explain.js?v=10"></script>
 </body>
 </html>

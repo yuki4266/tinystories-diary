@@ -35,11 +35,11 @@ DATA = {
     'topk': ('Common words only', 'only stories whose every token is in the 5,598 most frequent'),
     'rand': ('Matched random half', 'a random subset the same size as common-only'),
 }
-RELEASED = {
-    'released_28m': ('TinyStories-28M', 'released by the paper authors'),
-    'released_33m': ('TinyStories-33M', 'released by the paper authors'),
-    'released_2layers_33m': ('TinyStories-2Layers-33M', 'released by the paper authors'),
-    'released_1layer_21m': ('TinyStories-1Layer-21M', 'released by the paper authors'),
+RELEASED = {  # name, layers, hidden width (from the released model configs)
+    'released_28m': ('TinyStories-28M', 8, 512),
+    'released_33m': ('TinyStories-33M', 4, 768),
+    'released_2layers_33m': ('TinyStories-2Layers-33M', 2, 1024),
+    'released_1layer_21m': ('TinyStories-1Layer-21M', 1, 1024),
 }
 
 # idx = position among the C9 rows of judge_failure_examples.json
@@ -133,9 +133,10 @@ GOOD = [
 
 def model_info(key):
     if key in RELEASED:
-        name, note = RELEASED[key]
-        return dict(kind='released', name=name, arch=note, params='', data='Full TinyStories',
-                    data_note='trained by Eldan & Li (2023)', seed='', condition=key)
+        name, layers, width = RELEASED[key]
+        return dict(kind='released', name=name, nick=name, arch=f'{layers} layers × {width} wide', params=name.rsplit('-', 1)[1],
+                    layers=layers, width=width, data='Full TinyStories', data_note='trained by Eldan & Li (2023)',
+                    data_tokens=461, seed='', condition=key)
     # exp-20261109-ref-s661, exp-20261110-deep_narrow-topk-s664, ...
     body = key.split('-', 2)[2]
     seed = body.rsplit('-s', 1)[1]
@@ -144,8 +145,10 @@ def model_info(key):
     data_key = data_key or 'full'
     arch, params, nick = ARCH[arch_key]
     data, note = DATA[data_key]
-    return dict(kind='ours', name=f'Our {nick} model', arch=arch, params=params, data=data,
-                data_note=note, seed=seed, condition=cond)
+    layers, width = (int(x.split()[0]) for x in arch.split(' × '))
+    return dict(kind='ours', name=f'Our {nick} model', nick=nick, arch=arch, params=params.split()[0],
+                layers=layers, width=width, data=data, data_note=note,
+                data_tokens=461 if data_key == 'full' else 210, seed=seed, condition=cond)
 
 
 def tokenize(enc, text, allowed):
