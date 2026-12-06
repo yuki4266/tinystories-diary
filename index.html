@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=6">
-<link rel="stylesheet" href="assets/themes.css?v=6">
-<link rel="stylesheet" href="assets/explain.css?v=6">
+<link rel="stylesheet" href="assets/app.css?v=8">
+<link rel="stylesheet" href="assets/themes.css?v=8">
+<link rel="stylesheet" href="assets/explain.css?v=8">
 </head>
 <body class="is-loading">
 
@@ -36,7 +36,6 @@
       <p class="kicker" id="heroKicker">Story · <span id="heroCount"></span></p>
       <h1 class="hero-title" id="heroTitle"></h1>
       <p class="hero-by">written by <b id="heroModel"></b></p>
-      <p class="hero-cue"><span>scroll to watch it write</span><i></i></p>
     </div>
   </section>
 
@@ -44,7 +43,7 @@
     <div class="diary-head">
       <p class="kicker">The diary</p>
       <h2>Watch it write, one token at a time.</h2>
-      <p class="sub">A person wrote the first lines. Then the model takes over in a loop: read every token so far, score all 50,257 possible next tokens, roll a weighted die to pick one, add it, repeat. Each word below appears at the moment the model picked it.</p>
+      <p class="sub">A person wrote the beginning. The model adds one token at a time, each picked by a weighted roll over 50,257 options.</p>
       <div class="gen-ctrl">
         <button class="btn" id="genPlay" type="button"><span class="play-ico"></span><span class="lbl">Start writing</span></button>
         <button class="btn btn-ghost" id="genFast" type="button">Faster ×3</button>
@@ -59,8 +58,7 @@
         <span class="caret" id="caret"></span>
       </div>
       <p class="sr-only" id="srText"></p>
-      <p class="eos" id="eos"><span>&lt;|endoftext|&gt;</span> the model picked “end of story” here</p>
-      <p class="touch-hint" id="touchHint">✋ Drag a finger across the page: the ink moves out of your way.</p>
+      <p class="eos" id="eos"><span>&lt;|endoftext|&gt;</span></p>
     </article>
   </section>
 
@@ -81,7 +79,7 @@
     <p class="kicker">AI rate</p>
     <h2>What the AI judges said</h2>
     <div class="tag-note" id="tagNote"></div>
-    <p class="sub">Two LLM judges read the beginning and the continuation and graded the continuation from 1 to 10. Scores are their mean (a third judge settles any gap above 2). The dark tick on each bar is this model’s average over all of its graded stories.</p>
+    <p class="sub">Mean of two LLM judges, 1–10. The dark tick is this model’s average.</p>
     <div class="bars" id="aiBars"></div>
     <div class="ai-summary" id="aiSummary"></div>
   </section>
@@ -92,7 +90,6 @@
     <button class="die big" id="dieBig" type="button" aria-label="Roll the die for another story">
       <span class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span>
     </button>
-    <p class="seen" id="seen"></p>
     <figure class="credit" id="credit"></figure>
   </section>
 </main>
@@ -108,10 +105,10 @@
 
 <div class="wipe" id="wipe" aria-hidden="true"><span id="wipeDie">⚀</span></div>
 
-<script src="assets/vendor/gsap.min.js?v=6"></script>
-<script src="assets/vendor/ScrollTrigger.min.js?v=6"></script>
-<script src="assets/vendor/lenis.min.js?v=6"></script>
-<script src="assets/app.js?v=6"></script>
-<script src="assets/explain.js?v=6"></script>
+<script src="assets/vendor/gsap.min.js?v=8"></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=8"></script>
+<script src="assets/vendor/lenis.min.js?v=8"></script>
+<script src="assets/app.js?v=8"></script>
+<script src="assets/explain.js?v=8"></script>
 </body>
 </html>

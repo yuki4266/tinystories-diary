@@ -286,13 +286,12 @@
   const R_TOUCH = () => Math.min(66, flow.clientWidth * 0.2);
   function aim(clientX, clientY) { ob.cx = clientX; ob.cy = clientY; ob.tr = R_TOUCH(); if (!ob.has) { ob.has = true; const r = flow.getBoundingClientRect(); ob.x = clientX - r.left; ob.y = clientY - r.top; } kick(); }
   function release() { ob.tr = 0; kick(); }
-  page.addEventListener('touchstart', (e) => { const t = e.touches[0]; aim(t.clientX, t.clientY); hint(); }, { passive: true });
+  page.addEventListener('touchstart', (e) => { const t = e.touches[0]; aim(t.clientX, t.clientY); }, { passive: true });
   page.addEventListener('touchmove', (e) => { const t = e.touches[0]; aim(t.clientX, t.clientY); }, { passive: true });
   page.addEventListener('touchend', release, { passive: true });
   page.addEventListener('touchcancel', release, { passive: true });
   page.addEventListener('mousemove', (e) => { if (!matchMedia('(hover:hover)').matches) return; aim(e.clientX, e.clientY); });
   page.addEventListener('mouseleave', release);
-  function hint() { $('#touchHint').classList.add('used'); }
 
   let raf = 0;
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
@@ -430,8 +429,7 @@
     img.src = s.art.src; img.alt = `${s.art.title} by ${s.art.artist}`;
     img.width = s.art.w; img.height = s.art.h;
     $('#heroCount').textContent = `${stories.indexOf(s) + 1} of ${stories.length}`;
-    $('#heroTag').innerHTML = s.tag === 'good' ? '<b>★ Top story</b><span>higher than ' + s.beats + '% of judged stories</span>'
-      : '<b>✕ Failure sample</b><span>at least one judge score ≤ 3</span>';
+    $('#heroTag').innerHTML = s.tag === 'good' ? '<b>★ Top story</b>' : '<b>✕ Failure sample</b>';
     splitWords($('#heroTitle'), s.title);
     const m = s.model;
     $('#heroModel').textContent = m.kind === 'ours' ? `${m.name} · ${m.data.toLowerCase()}` : `${m.name} (the paper’s model)`;
@@ -443,7 +441,6 @@
     renderMade(s);
     renderAI(s);
     renderCredit(s);
-    $('#seen').textContent = `You have read ${seenSet().size} of ${stories.length} stories`;
 
     await Promise.all([img.decode ? img.decode().catch(() => {}) : Promise.resolve(), buildDiary(s)]);
     setShown(0);
@@ -474,17 +471,17 @@
   function renderMade(s) {
     const m = s.model, nPrompt = s.prompt.length, nStory = s.story.length, nRare = s.story.filter((k) => k.r).length;
     const steps = [
-      ['Cut into tokens', `The beginning is split into <code>${nPrompt}</code> tokens, the same pieces GPT-2 uses (often a whole word, sometimes part of one). Each token is just a number to the model.`],
-      ['Predict the next one', 'The model reads every token so far and gives each of the 50,257 possible next tokens a probability. It learned those odds only from children’s stories.'],
-      ['Roll for it', 'One token is drawn at random in proportion to those probabilities (temperature 1, no top-k cut-off). That is why the same beginning gives a different story every time.'],
-      ['Append and repeat', `The new token joins the text and the loop runs again: <code>${nStory}</code> times here, until the model itself picked “end of story” (up to 400 allowed).`],
-      ['Rare words', nRare ? `<code>${nRare}</code> of its tokens are outside the 10,000 most common ones in TinyStories (highlighted in the diary).` : 'Every token it wrote is among the 10,000 most common in TinyStories, so nothing is highlighted.'],
+      ['Cut into tokens', `The beginning becomes <code>${nPrompt}</code> tokens (GPT-2 pieces).`],
+      ['Predict', 'Every one of 50,257 possible next tokens gets a probability.'],
+      ['Roll', 'One is drawn by those odds (temperature 1), so every run differs.'],
+      ['Repeat', `<code>${nStory}</code> times here, until the model picked “end”.`],
+      ['Rare words', nRare ? `<code>${nRare}</code> tokens outside the top 10,000, highlighted.` : 'None: every token is in the top 10,000.'],
     ];
     $('#steps').innerHTML = steps.map((x, i) => `<div class="step"><span class="n">${i + 1}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join('');
     const layers = m.kind === 'ours' ? +m.arch.split(' ')[0] : null;
     const rows = m.kind === 'ours'
       ? [['Shape', `${m.arch} (${m.params})`], ['Trained on', `${m.data}: ${m.data_note}`], ['Budget', '1B training tokens, GPT-Neo trained from scratch'], ['Run', `seed ${m.seed} · story draw ${s.sample + 1} of 3`]]
-      : [['Model', m.name], ['Made by', 'Eldan & Li (2023), the TinyStories authors'], ['Why here', 'We compared our models against the released ones'], ['Run', `story draw ${s.sample + 1} of 3`]];
+      : [['Model', m.name], ['Made by', 'Eldan & Li (2023)'], ['Run', `story draw ${s.sample + 1} of 3`]];
     $('#modelCard').innerHTML = `<div class="mc-head"><span>${m.kind === 'ours' ? 'Our model' : 'Released model'}</span><span>prompt ${s.prompt_id}</span></div>`
       + (layers ? `<div class="layers" aria-label="${layers} layers">${'<i></i>'.repeat(layers)}</div>` : '')
       + `<dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
@@ -493,28 +490,26 @@
   function renderAI(s) {
     const total = (meta.total || 7800).toLocaleString('en-US');
     $('#tagNote').innerHTML = s.tag === 'good'
-      ? `<b>★ Top story.</b> Picked from the top of all ${total} stories we judged: its four-score average beats ${s.beats}% of them (we took stories averaging 6.5 or more with no score below 5).`
-      : `<b>✕ Failure sample.</b> Picked from stories with at least one score of 3 or below, so it sits low on purpose. That describes ${meta.low_share || 73}% of all ${total} judged stories: this judge scale is strict.`;
+      ? `<b>★ Top story:</b> beats ${s.beats}% of all ${total} judged stories.`
+      : `<b>✕ Failure sample:</b> picked for having a score ≤ 3, like ${Math.round(meta.low_share || 73)}% of all ${total} judged stories.`;
     $('#aiBars').innerHTML = DIMS.map(([k, name, q]) => {
       const v = s.scores[k], a = s.avg[k];
       return `<div class="bar-row" data-k="${k}"><div class="lbl">${name}<small>${q}</small></div><div class="val"><span data-v="${v}">0</span><small>/10</small></div>
         <div class="track"><i class="fill" data-w="${v * 10}"></i>${a ? `<i class="avg" style="left:${a * 10}%"></i>` : ''}</div>
-        ${a ? `<div class="avg-note">model average ${a.toFixed(1)} · this story ${v > a ? '+' : ''}${(v - a).toFixed(1)}</div>` : ''}</div>`;
+        ${a ? `<div class="avg-note">avg ${a.toFixed(1)}</div>` : ''}</div>`;
     }).join('');
     const mean = DIMS.reduce((t, [k]) => t + s.scores[k], 0) / 4;
     const avgMean = DIMS.reduce((t, [k]) => t + (s.avg[k] || 0), 0) / 4;
     const ages = s.age.map((a) => `${a} (${AGES[a] || '?'})`).join(' / ');
     const diff = mean - avgMean;
-    $('#aiSummary').innerHTML = `<div class="chip"><b>${mean.toFixed(2)}</b><span>overall (mean of four)</span></div>
-      <div class="chip"><b>${diff >= 0 ? '+' : ''}${diff.toFixed(2)}</b><span>vs. this model’s average story</span></div>
-      <div class="chip wide"><b class="age">Age ${ages}</b><span>the writer’s age the judges guessed from the text${s.age.length > 1 ? ' (the two judges disagreed)' : ''}</span></div>`;
+    $('#aiSummary').innerHTML = `<div class="chip"><b>${mean.toFixed(2)}</b><span>overall</span></div>
+      <div class="chip"><b>${diff >= 0 ? '+' : ''}${diff.toFixed(2)}</b><span>vs. model average</span></div>
+      <div class="chip wide"><b class="age">Age ${ages}</b><span>guessed writer age</span></div>`;
   }
 
   function renderCredit(s) {
     const a = s.art;
-    $('#credit').innerHTML = `<b>Artwork:</b> ${a.artist}, <i>${a.title}</i> (${a.year}). Public domain; image via ${a.source}.<br>
-      <b>Text:</b> generated by ${s.model.name}${s.model.kind === 'ours' ? ` (${s.model.arch}, ${s.model.data.toLowerCase()})` : ''} from TinyStories evaluation prompt ${s.prompt_id}; unedited, typos included. Scores from our dual-LLM-judge evaluation.<br>
-      <b>Layout:</b> the diary is set with <a href="https://github.com/chenglou/pretext">pretext</a> (MIT), animated with GSAP and Lenis.`;
+    $('#credit').innerHTML = `${a.artist}, <i>${a.title}</i> (${a.year})`;
   }
 
   /* ---------- scroll-driven bits ---------- */
@@ -552,7 +547,7 @@
     if (reduce) return;
     gsap.fromTo('#heroTitle .w', { yPercent: 110, opacity: 0, rotate: 4 }, { yPercent: 0, opacity: 1, rotate: 0, stagger: 0.06, duration: 0.8, ease: 'power4.out', delay: 0.15 });
     gsap.fromTo('#heroImg', { scale: 1.12, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.4, ease: 'power2.out' });
-    gsap.fromTo(['#heroTag', '#heroKicker', '.hero-by', '.hero-cue'], { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, delay: 0.5, duration: 0.6 });
+    gsap.fromTo(['#heroTag', '#heroKicker', '.hero-by'], { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, delay: 0.5, duration: 0.6 });
   }
 
   /* ---------- dice ---------- */
