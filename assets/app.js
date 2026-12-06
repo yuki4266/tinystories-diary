@@ -431,6 +431,7 @@
     view.dataset.layout = FRAMED.has(s.theme) ? 'framed' : 'bleed';
     document.querySelector('meta[name=theme-color]').content = getComputedStyle(view).getPropertyValue('--bg').trim() || '#f1e9d8';
     document.body.style.background = getComputedStyle(view).getPropertyValue('--bg');
+    syncBar();
 
     $('#blotImg').src = $('#peek').src = `img/obj/${s.id}.webp`;
     const img = $('#heroImg');
@@ -636,11 +637,11 @@
     const nid = nextId(cur && cur.id), next = stories.find((x) => x.id === nid) || stories[0];
     prefetchNext();
 
-    gsap.to(fromEl.querySelectorAll('.cube'), { rotationX: '+=360', rotationY: '+=270', duration: 0.6, ease: 'power2.out' });
+    gsap.to(fromEl.querySelectorAll('.cube'), { rotationX: '+=360', rotationY: '+=270', duration: 0.4, ease: 'power2.out' });
     gsap.set('#tblResult', { opacity: 0, yPercent: -50 });
     gsap.set('.cd', { opacity: 0 });
     gsap.set(table, { visibility: 'visible', yPercent: 100 });
-    await gsap.to(table, { yPercent: 0, duration: reduce ? 0.2 : 0.55, ease: 'power3.inOut' });
+    await gsap.to(table, { yPercent: 0, duration: reduce ? 0.2 : 0.34, ease: 'power3.inOut' });
 
     /* swap the story while the felt covers the page */
     await show(next.id, { instant: true, intro: false });
@@ -666,17 +667,18 @@
         tl.fromTo(cube, { rotationX: fx + 720 + Math.random() * 180, rotationY: fy - 540 - Math.random() * 180 }, { rotationX: fx, rotationY: fy, duration: 1.1, ease: 'power3.out' }, d);
       });
       tl.fromTo('#tblResult', { opacity: 0, y: 14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'power3.out' }, 0.95);
+      tl.timeScale(1.8); // keep the throw snappy so people roll again and again
       await tl;
-      await new Promise((res) => setTimeout(res, 320));
+      await new Promise((res) => setTimeout(res, 160));
     } else {
       gsap.set('#tblResult', { opacity: 1 });
-      await new Promise((res) => setTimeout(res, 500));
+      await new Promise((res) => setTimeout(res, 300));
     }
 
     /* lift the felt off the new story */
     if (lenis) lenis.start();
-    setTimeout(introAnim, reduce ? 0 : 220);
-    await gsap.to(table, { yPercent: -100, duration: reduce ? 0.2 : 0.7, ease: 'power3.inOut' });
+    setTimeout(introAnim, reduce ? 0 : 120);
+    await gsap.to(table, { yPercent: -100, duration: reduce ? 0.2 : 0.46, ease: 'power3.inOut' });
     gsap.set(table, { visibility: 'hidden', yPercent: 100 });
     fab.classList.remove('busy');
     rolling = false;
@@ -685,6 +687,15 @@
   $('#dieBig').addEventListener('click', (e) => roll(e.currentTarget));
 
   /* ---------- views (tabs) ---------- */
+  // the bar sits outside both views, so copy the active view's theme variables onto it
+  const BAR_VARS = ['--ink', '--bg', '--accent', '--display', '--display-weight', '--display-style', '--display-case', '--display-track', '--body'];
+  function syncBar() {
+    const src = window.TD && window.TD.view === 'explain' ? $('#view-explain') : $('#view-story');
+    const cs = getComputedStyle(src), bar = $('#bar');
+    BAR_VARS.forEach((k) => bar.style.setProperty(k, cs.getPropertyValue(k)));
+  }
+  const solidBar = () => $('#bar').classList.toggle('is-solid', scrollY > 12);
+  addEventListener('scroll', solidBar, { passive: true });
   const scrollMemo = { story: 0, explain: 0 };
   function setView(v, { silent = false } = {}) {
     if (window.TD.view === v) return;
@@ -697,6 +708,7 @@
     $('#view-explain').hidden = v !== 'explain';
     $('#hud').classList.remove('on');
     if (v !== 'story') pause();
+    syncBar();
     document.body.style.background = v === 'story' ? getComputedStyle($('#view-story')).getPropertyValue('--bg') : 'var(--riso-paper)';
     history.replaceState(null, '', v === 'explain' ? '#how' : (cur ? `#${cur.id}` : '#'));
     if (v === 'explain') window.TDExplain && window.TDExplain.mount();
@@ -704,7 +716,7 @@
       window.scrollTo(0, scrollMemo[v] || 0);
       if (lenis) lenis.scrollTo(scrollMemo[v] || 0, { immediate: true, force: true });
     }
-    requestAnimationFrame(() => { ScrollTrigger.refresh(); if (v === 'story') layout(true); });
+    requestAnimationFrame(() => { solidBar(); ScrollTrigger.refresh(); if (v === 'story') layout(true); });
   }
   document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); setView(b.dataset.view); }));
 

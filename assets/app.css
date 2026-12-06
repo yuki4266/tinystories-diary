@@ -24,22 +24,29 @@ h1,h2,h3{margin:0;line-height:1.02}
 .sub{color:var(--muted);margin:12px 0 0;font-size:15px}
 .view[hidden]{display:none!important}
 
-/* ---------- top bar ---------- */
-.bar{position:fixed;inset:0 0 auto 0;height:calc(var(--bar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;
-  display:flex;align-items:center;gap:10px;z-index:50;background:rgba(241,233,216,.86);
-  -webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
-  border-bottom:2px solid var(--riso-ink);color:var(--riso-ink)}
-.bar-brand{display:flex;align-items:center;gap:8px;font:400 19px/1 "Anton",sans-serif;letter-spacing:.02em;color:var(--riso-ink);text-decoration:none;text-transform:uppercase;white-space:nowrap}
-.brand-dot{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--riso-yellow) 0 30%,var(--riso-pink) 31% 100%);box-shadow:3px 2px 0 var(--riso-blue);flex:none}
-.bar-tabs{margin-left:auto;display:flex;background:#fff6;border:2px solid var(--riso-ink);border-radius:999px;padding:2px;position:relative}
-.tab{border:0;background:none;padding:7px 12px;border-radius:999px;font:700 12px/1 "Space Mono",monospace;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;transition:background .25s,color .25s}
-.tab.is-on{background:var(--riso-ink);color:var(--riso-paper)}
-.bar-progress{position:absolute;left:0;right:0;bottom:-2px;height:3px;overflow:hidden}
-.bar-progress i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--riso-pink),var(--riso-yellow),var(--riso-teal))}
+/* ---------- top bar ----------
+   takes the current story's colours and display face (synced from #view-story in app.js);
+   clear over the cover, frosted once the page scrolls under it */
+.bar{position:fixed;inset:0 0 auto 0;height:calc(var(--bar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0 18px;
+  display:flex;align-items:center;gap:10px;z-index:50;color:var(--ink);isolation:isolate;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 80%,transparent),color-mix(in srgb,var(--bg) 0%,transparent));transition:color .6s}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.bar.is-solid::before{opacity:1}
+.bar-brand{display:flex;align-items:center;gap:9px;font:var(--display-style) var(--display-weight) 19px/1 var(--display);
+  text-transform:var(--display-case);letter-spacing:var(--display-track);color:inherit;text-decoration:none;white-space:nowrap}
+.brand-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;transition:background .6s}
+.bar-tabs{margin-left:auto;display:flex;gap:18px}
+.tab{position:relative;border:0;background:none;padding:12px 0;font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:inherit;opacity:.58;transition:opacity .25s}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tab.is-on{opacity:1}.tab.is-on::after{transform:scaleX(1)}
+.bar-progress{position:absolute;left:0;right:0;bottom:0;height:1.5px;overflow:hidden}
+.bar-progress i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent)}
 
 /* ---------- hero ---------- */
 #view-story{padding-top:calc(var(--bar-h) + env(safe-area-inset-top));color:var(--ink);background:var(--bg)}
-.hero{position:relative;min-height:calc(100svh - var(--bar-h));display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100svh;margin-top:calc(-1 * (var(--bar-h) + env(safe-area-inset-top)));padding-top:calc(var(--bar-h) + env(safe-area-inset-top));display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
 .hero-art{position:absolute;inset:0;z-index:-2}
 .hero-art img{width:100%;height:100%;object-fit:cover;transform-origin:50% 40%;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--hero-overlay);pointer-events:none}
