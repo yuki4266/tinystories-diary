@@ -141,8 +141,8 @@
       <article class="dk"><small>Architecture</small><h3>Deep or wide? It depends on what you hold fixed.</h3>
         <table><tr><th></th><th>deep</th><th>wide</th></tr>
           <tr><td>same total size</td><td class="eq">−0.014<em>same</em></td><td class="bad">+0.041<em>worse</em></td></tr>
-          <tr><td>same size, not counting the word table</td><td class="bad">+0.065<em>worse</em></td><td class="unres">−0.033<em>unclear</em></td></tr></table>
-        <p>Loss vs. our 8 × 256 reference, nats per token.</p></article>
+          <tr><td>same size, not counting the word table</td><td class="bad">+0.065<em>worse</em></td><td class="good">−0.033<em>best</em></td></tr></table>
+        <p>Loss vs. our 8 × 256 reference, nats per token. <a class="dk-more" href="arch.html">See all five shapes →</a></p></article>
       <article class="dk"><small>Evaluation</small><h3>Where you stop reading changes the grade.</h3>
         <div class="fn"><div><b>22</b>paper’s printed text</div><div><b>14</b>ours, cut to that length</div><div><b>6</b>ours, full output</div></div>
         <p>Successes out of 24 paper prompts, same released 33M model, graded by two LLM judges.</p></article>
